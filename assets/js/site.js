@@ -1,4 +1,4 @@
-/* Crew by Hoàng Sơn — Minimal progressive enhancement (no cookies, no tracking) */
+/* Crew by UMIBIO Co., Ltd. — Minimal progressive enhancement (no cookies, no tracking) */
 (function () {
   "use strict";
 

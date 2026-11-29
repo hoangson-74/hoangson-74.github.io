@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nhật ký phiên bản · Crew by Hoàng Sơn</title>
+  <title>Nhật ký phiên bản · Crew by UMIBIO Co., Ltd.</title>
   <meta name="description" content="Nhật ký các bản phát hành dòng 0.7.x của Crew cho Mac — mới nhất trên cùng.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crew by Hoàng Sơn">
-  <meta property="og:title" content="Nhật ký phiên bản · Crew by Hoàng Sơn">
+  <meta property="og:site_name" content="Crew by UMIBIO Co., Ltd.">
+  <meta property="og:title" content="Nhật ký phiên bản · Crew by UMIBIO Co., Ltd.">
   <meta property="og:description" content="Theo dõi các cải tiến mới trên từng phiên bản Crew 0.7.x.">
   <meta property="og:image" content="/assets/img/crew-phien.png">
   <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
@@ -23,7 +23,7 @@
         <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
         <span class="brand-text">
           <span class="brand-word">Crew</span>
-          <span class="brand-by">by Hoàng Sơn</span>
+          <span class="brand-by">by UMIBIO Co., Ltd.</span>
         </span>
       </a>
       <nav class="nav-main" aria-label="Điều hướng chính">
@@ -69,11 +69,74 @@
 
     <section class="section-tight" aria-label="Danh sách phiên bản">
       <div class="container releases">
+        <!-- 0.8.6 -->
+        <article class="release" id="v0-8-6">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-8-6">0.8.6</a></h2>
+            <span class="pill pill-accent">Mới nhất</span>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Ổn định khi agent tự cài, giao diện gọn hơn</p>
+            <ul class="release-list">
+              <li>Tình trạng kết nối luôn trả lời trong vài giây, kết nối khởi động chậm ghi “đang khởi động”.</li>
+              <li>Thao tác cài bạn đã duyệt luôn hoàn tất, kể cả khi Codex nạp lại kết nối giữa chừng.</li>
+              <li>Kết nối do app ChatGPT/Codex quản lý không bị chép sang Crew; xung đột kết nối có 3 lựa chọn rõ ràng và sao lưu trước khi ghi.</li>
+              <li>Nút “Tin mới nhất / Lên tin trước” không còn đè lên chữ; lúc đang kiểm kết nối hiện “Đang kiểm tra…”.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.8.4 -->
+        <article class="release" id="v0-8-4">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-8-4">0.8.4</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Soát mã độc lập và sửa 22 lỗi</p>
+            <ul class="release-list">
+              <li>Một model khác soát độc lập toàn bộ mã; sửa 22 lỗi, mỗi lỗi có bài kiểm tái hiện.</li>
+              <li>Đồng bộ MCP luôn sao lưu và chỉ ghi khi phần cấu hình khác giữ nguyên; nâng cấp không mất MCP.</li>
+              <li>Tua lại, lịch chạy, đặt lại cài đặt luôn dùng đúng phiên và đúng quyền; gói thiết lập lọc cả mật khẩu trong địa chỉ kết nối.</li>
+              <li>Thẻ thêm MCP có lựa chọn cho phép dùng trong phiên, thu hồi được; chân ô soạn ghi hạn mức thống nhất với cột phải.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.8.3 -->
+        <article class="release" id="v0-8-3">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-8-3">0.8.3</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Giao diện dễ hiểu, hội thoại kiểu Claude, mỗi hãng một nhân vật</p>
+            <ul class="release-list">
+              <li>Thanh bên gọn: Phiên mới, Tìm kiếm, Chờ bạn; công cụ gom thành hàng nút phía dưới. Phiên con thụt vào rõ ràng.</li>
+              <li>Hội thoại trình bày như app Claude: suy nghĩ thu gọn, các bước công cụ gom một dòng, sửa tệp có diff, bảng và mã đẹp.</li>
+              <li>Nhân vật pixel của từng hãng ở đầu phiên và khi chuyển hãng; chữ dễ hiểu (Bộ nhớ hội thoại, Thu gọn hội thoại, Chuyển tài khoản).</li>
+              <li>Hạn mức và token gộp một màn; cột phải xếp theo thứ tự quan trọng, chi tiết kỹ thuật cất riêng. Crew by UMIBIO Co., Ltd.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.8.2 -->
+        <article class="release" id="v0-8-2">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-8-2">0.8.2</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Đăng nhập là đủ kết nối, agent tự cài theo yêu cầu</p>
+            <ul class="release-list">
+              <li>MCP thêm ở Claude Code, Codex hay Crew đều có trong tài khoản Crew dùng chung hồ sơ.</li>
+              <li>Nhờ agent “kết nối TikTok”, “cài skill X”: agent tìm nguồn, hiện thẻ để bạn duyệt, cài xong dùng ngay trong phiên.</li>
+              <li>Bộ chuẩn kết nối/skill cho nhóm: tài khoản thiếu gì Crew báo kèm nút cài; agent biết các màn của Crew để chỉ đúng chỗ.</li>
+            </ul>
+          </div>
+        </article>
+
         <!-- 0.8.1 -->
         <article class="release" id="v0-8-1">
           <div class="release-meta">
             <h2 class="release-version"><a href="#v0-8-1">0.8.1</a></h2>
-            <span class="pill pill-accent">Mới nhất</span>
           </div>
           <div class="release-body">
             <p class="release-title">Xem kết quả, lịch chạy và công cụ cho agent</p>
@@ -255,7 +318,7 @@
             <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
             <span class="brand-text">
               <span class="brand-word">Crew</span>
-              <span class="brand-by">by Hoàng Sơn</span>
+              <span class="brand-by">by UMIBIO Co., Ltd.</span>
             </span>
           </a>
           <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
@@ -296,7 +359,7 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
-        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+        <p class="footer-legal">© 2026 Crew by UMIBIO Co., Ltd.</p>
       </div>
     </div>
   </footer>
