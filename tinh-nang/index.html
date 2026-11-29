@@ -83,6 +83,7 @@
           <li><a href="#lich-su">Lịch sử &amp; tua lại</a></li>
           <li><a href="#chuyen-sau">Plugin, hook &amp; soát mã</a></li>
           <li><a href="#goi-thiet-lap">Cài đặt &amp; gói thiết lập</a></li>
+          <li><a href="#theo-doi">Theo dõi &amp; tự động</a></li>
           <li><a href="#rieng-tu-sap-co">Riêng tư &amp; Sắp có</a></li>
         </ul>
       </div>
@@ -380,7 +381,7 @@
         <div>
           <p class="label">11 · Cài đặt &amp; Gói thiết lập</p>
           <h2 id="setup-h">Cài là dùng ngay, đồng bộ máy mới gọn gàng</h2>
-          <p class="mt-4">Từ bản <span data-site-version>0.8.0</span>, Crew đóng gói sẵn bộ máy Claude Code và Codex bên trong ứng dụng để máy Mac mới chạy được ngay mà không cần cài môi trường thủ công.</p>
+          <p class="mt-4">Từ bản <span data-site-version>0.8.1</span>, Crew đóng gói sẵn bộ máy Claude Code và Codex bên trong ứng dụng để máy Mac mới chạy được ngay mà không cần cài môi trường thủ công.</p>
           <p class="mt-4"><a class="link-arrow" href="/huong-dan/goi-thiet-lap/">Xem hướng dẫn Gói thiết lập <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
 
@@ -410,6 +411,74 @@
       </div>
     </section>
 
+    <!-- 11b. Theo dõi, xem kết quả, tự động -->
+    <section class="section band" id="theo-doi" aria-labelledby="theo-doi-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">Mới trong 0.8 · Theo dõi &amp; tự động</p>
+          <h2 id="theo-doi-h">Tìm nhanh, xem kết quả và để agent tự chạy theo lịch</h2>
+          <p class="lede">Không cần rời Crew để kiểm tra tệp agent vừa sửa, xem việc nào đang chờ bạn hay hẹn giờ cho việc định kỳ.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3 class="h4">Tìm nhanh, theo dõi việc</h3>
+            <p class="small mt-3">⌘F tìm trong phiên, tìm toàn bộ có lọc dự án, tài khoản, hãng, thời gian. Mục <strong>Chờ bạn</strong> gom mọi phiên cần duyệt, trả lời hay bàn giao; thông báo macOS và số trên Dock.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.0-01-tim-trong-phien.png" alt="Thanh tìm trong phiên tô sáng kết quả và đếm vị trí." width="900" height="680" loading="lazy">
+              </div>
+            </figure>
+          </div>
+          <div class="card">
+            <h3 class="h4">Xem tệp và thay đổi</h3>
+            <p class="small mt-3">Bảng Tệp xem Markdown, ảnh, PDF, mã ngay trong Crew. Bảng Thay đổi so sánh một cột hoặc hai cột theo lượt, theo phiên hoặc theo nhánh Git.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.1-02b-diff-hai-cot.png" alt="Trình đọc thay đổi hai cột giữa bản trước và bản sau." width="1050" height="620" loading="lazy">
+              </div>
+            </figure>
+          </div>
+          <div class="card">
+            <h3 class="h4">Lịch chạy tự động</h3>
+            <p class="small mt-3">Hẹn giờ một lần hoặc định kỳ cho phiên mới hay phiên có sẵn, có lịch sử lần chạy, chạy bù, chống chạy trùng. Gõ <code>/loop 10m lời nhắn</code> để lặp nhanh.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.1-05-lich-chay.png" alt="Màn Lịch chạy với danh sách lịch và lần chạy gần nhất." width="1040" height="620" loading="lazy">
+              </div>
+            </figure>
+          </div>
+          <div class="card">
+            <h3 class="h4">Chat phụ và hỏi hãng khác</h3>
+            <p class="small mt-3">Hỏi nhanh bên cạnh mà không làm lệch hội thoại chính. Agent có thể xin ý kiến một hãng khác ngay trong lượt, ví dụ Claude hỏi Codex, và nhận kết quả về cùng lượt.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.1-04-chat-phu.png" alt="Khung chat phụ bên cạnh phiên chính." width="720" height="670" loading="lazy">
+              </div>
+            </figure>
+          </div>
+          <div class="card">
+            <h3 class="h4">Trình duyệt và terminal cho agent</h3>
+            <p class="small mt-3">Agent mở trang, đọc, bấm, chụp màn hình trong trình duyệt riêng của Crew; đọc và chạy lệnh trong terminal. Thao tác ghi luôn qua thẻ xin phép, bạn tiếp quản được bất cứ lúc nào.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.1-14-browser.png" alt="Trình duyệt trong Crew do agent điều khiển, có nút Tiếp quản." width="960" height="650" loading="lazy">
+              </div>
+            </figure>
+          </div>
+          <div class="card">
+            <h3 class="h4">Hạn mức mọi tài khoản</h3>
+            <p class="small mt-3">Một bảng cho mọi tài khoản: phần trăm 5 giờ và theo tuần, giờ đặt lại, cảnh báo gần hết, tạm dừng các phiên của một tài khoản. Cảnh báo khi phiên để lâu phải đọc lại nhiều token.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.8.1-13-han-muc.png" alt="Bảng hạn mức chung với thanh màu theo mức dùng." width="900" height="400" loading="lazy">
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 12. Quyền riêng tư & Sắp có -->
     <section class="section" id="rieng-tu-sap-co" aria-labelledby="privacy-soon-h">
       <div class="container">
@@ -431,7 +500,6 @@
             <h3 class="h3">Những tính năng chuẩn bị ra mắt</h3>
             <ul class="feature-points">
               <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Nhóm nhiều máy (TeamServer):</strong> sắp có — chia sẻ hội thoại vào không gian nhóm nội bộ giữa nhiều máy trong tổ chức.</span></li>
-              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><strong>Lịch &amp; hẹn giờ chạy tác vụ:</strong> sắp có — tự động chạy phiên theo lịch định kỳ.</span></li>
             </ul>
           </div>
         </div>
@@ -443,9 +511,9 @@
       <div class="container">
         <h2 id="closing-feat-h">Sẵn sàng thử Crew trên máy Mac của bạn?</h2>
         <div class="btn-row mt-6">
-          <a class="btn btn-primary btn-lg" href="https://github.com/hoangson-74/crew/releases/download/v0.8.0/Crew-0.8.0.zip" data-site-dl download>
+          <a class="btn btn-primary btn-lg" href="https://github.com/hoangson-74/crew/releases/download/v0.8.1/Crew-0.8.1.zip" data-site-dl download>
             <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            Tải Crew cho Mac (<span data-site-version>0.8.0</span>)
+            Tải Crew cho Mac (<span data-site-version>0.8.1</span>)
           </a>
           <a class="btn btn-secondary btn-lg" href="/huong-dan/bat-dau/">Đọc hướng dẫn bắt đầu</a>
         </div>
