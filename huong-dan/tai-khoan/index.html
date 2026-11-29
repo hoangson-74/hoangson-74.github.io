@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản &amp; danh tính · Hướng dẫn Crew</title>
+  <meta name="description" content="Cách thêm nhiều tài khoản Claude Code, Codex, Gemini, Grok và API trong Crew; hiểu rõ ba chế độ danh tính và theo dõi hạn mức, Insights.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Tài khoản &amp; danh tính · Hướng dẫn Crew">
+  <meta property="og:description" content="Quản lý nhiều tài khoản AI cùng lúc với ba chế độ danh tính rõ ràng trên Crew.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Mục lục hướng dẫn">
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+        </ul>
+        <p class="label docs-nav-group">Khởi đầu</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+          <li><a href="/huong-dan/tai-khoan/" aria-current="page"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+        </ul>
+        <p class="label docs-nav-group">Làm việc hằng ngày</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+          <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+          <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+          <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+          <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+          <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+          <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+        </ul>
+        <p class="label docs-nav-group">Cài đặt &amp; Hỗ trợ</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+          <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+        </ul>
+      </aside>
+
+      <details class="docs-nav-mobile">
+        <summary>
+          <span>Mục lục hướng dẫn (02 · Tài khoản &amp; danh tính)</span>
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Mục lục hướng dẫn (di động)">
+          <ul class="docs-nav-list">
+            <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+            <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+            <li><a href="/huong-dan/tai-khoan/" aria-current="page"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+            <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+            <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+            <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+            <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+            <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+            <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+            <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+            <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+            <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="docs-main">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="/huong-dan/">Hướng dẫn</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Tài khoản &amp; danh tính</span>
+        </nav>
+
+        <header class="docs-head">
+          <p class="label">02 · Khởi đầu</p>
+          <h1>Tài khoản &amp; danh tính</h1>
+          <p class="lede">Thêm nhiều tài khoản AI cùng lúc — kể cả nhiều tài khoản cùng một hãng — và chọn đúng chế độ danh tính để mỗi hồ sơ giữ trọn bộ kỹ năng, ghi nhớ của riêng nó.</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="them-tai-khoan">Thêm tài khoản Claude Code &amp; Codex</h2>
+          <p>Mở <strong>Cài đặt → Tài khoản</strong> để thêm tài khoản mới. Bạn có thể đặt tên gợi nhớ riêng cho từng tài khoản (ví dụ: <em>Claude chính</em>, <em>Claude phụ</em>, <em>Codex biên tập</em>) để dễ nhận ra khi chọn phiên hoặc bàn giao.</p>
+          <p>Màn tài khoản hiển thị email theo hồ sơ đăng nhập hiện tại và cảnh báo nếu phát hiện hai tài khoản trỏ trùng về cùng một hồ sơ.</p>
+
+          <h2 id="ba-che-do-danh-tinh">Ba chế độ danh tính cho Claude và Codex</h2>
+          <p>Khi thêm tài khoản Claude Code hoặc Codex, Crew cho bạn chọn một trong ba chế độ danh tính:</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Chế độ</th>
+                  <th scope="col">Cách hoạt động</th>
+                  <th scope="col">Khi nào nên chọn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Theo đăng nhập gốc</strong></td>
+                  <td>Dùng trực tiếp thư mục cấu hình gốc trên máy (<code>~/.claude</code> hoặc <code>~/.codex</code>) cùng đăng nhập hiện có.</td>
+                  <td>Tài khoản chính của bạn trên máy Mac này.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tài khoản phụ cùng chủ</strong></td>
+                  <td>Tách riêng phần đăng nhập để trừ hạn mức của tài khoản thứ hai, nhưng chia sẻ bộ kỹ năng (skills), plugin, quy tắc và bộ nhớ với hồ sơ gốc của bạn.</td>
+                  <td>Bạn có 2 gói Claude (hoặc 2 gói Codex) của riêng mình và muốn cả hai cùng nắm quy trình làm việc giống nhau.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hồ sơ riêng</strong></td>
+                  <td>Tách biệt hoàn toàn đăng nhập, kỹ năng, quy tắc, plugin và bộ nhớ vào một thư mục riêng.</td>
+                  <td>Tài khoản dùng cho vai trò khác, khách hàng khác hoặc người khác dùng chung máy.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ở chế độ <strong>Tài khoản phụ cùng chủ</strong>, Crew chỉ liên kết phần kỹ năng/plugin/quy tắc và không đụng vào tệp đăng nhập, SQLite hay khoá bảo mật của hồ sơ. Khi có thư mục ghi nhớ đã chứa dữ liệu riêng, Crew sẽ cảnh báo thay vì tự ghi đè.</p>
+
+          <h2 id="nguoi-giao-viec">Phân biệt người giao việc và chủ tài khoản</h2>
+          <p>Trong <strong>Cài đặt → Chung</strong>, bạn đặt tên và cách xưng hô cho <strong>người đang điều khiển Crew</strong>. Còn ở từng tài khoản, trường <strong>chủ tài khoản</strong> là độc lập. Nhờ vậy, khi mở phiên hoặc chuyển giao, các agent hiểu rõ ai là người đang giao việc và hồ sơ đó thuộc vai trò nào.</p>
+
+          <h2 id="gemini-va-api">Thêm Gemini và nhà cung cấp API</h2>
+          <ul>
+            <li><strong>Gemini trên Mac:</strong> Crew kết nối qua ứng dụng Gemini chính thức trên máy Mac. Bấm <strong>Đăng nhập</strong> để mở ứng dụng Gemini, sau khi quay lại Crew sẽ tự nhận diện hồ sơ Google đang đăng nhập. Nếu máy chưa có Gemini, dùng nút <strong>Tải Gemini</strong> trong <strong>Cài đặt → Bộ máy AI</strong>.</li>
+            <li><strong>API trực tiếp (hỗ trợ):</strong> Hỗ trợ thêm tài khoản bằng khoá API cho Claude API, OpenAI API, Gemini API và Grok (xAI).</li>
+            <li><strong>Chuẩn tương thích OpenAI (hỗ trợ):</strong> Nhập địa chỉ endpoint, khoá API (nếu có) và tên model cho các dịch vụ như OpenRouter, DeepSeek, Qwen, Mistral, Groq hoặc máy chủ cục bộ Ollama, LM Studio.</li>
+          </ul>
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.9-02-bo-may-ai.png" alt="Màn Bộ máy AI: Claude và Codex gói sẵn trong Crew, nút Tải Gemini." width="1100" height="600" loading="lazy">
+            </div>
+            <figcaption class="cap">Cài đặt → Bộ máy AI: Claude và Codex đi kèm Crew; Gemini tải bản chính thức của Google.</figcaption>
+          </figure>
+
+          <p>Mọi khoá API bạn nhập đều được lưu trong <strong>Keychain macOS</strong>, không ghi dạng chữ thuần vào tệp trạng thái.</p>
+
+          <h2 id="han-muc">Theo dõi hạn mức &amp; Insights</h2>
+          <p>Ngay dưới ô soạn và ở cột bên phải, Crew hiển thị mục <strong>Hạn mức</strong> khi hãng trả về dữ liệu cho tài khoản (hạn mức theo khung 5 giờ và theo tuần, kèm thời điểm làm mới). Ngoài ra, mục <strong>Insights</strong> trên thanh bên trái thống kê số token đã dùng cục bộ theo từng lượt cho các phiên có số liệu, tách biệt rõ từng tài khoản và hãng.</p>
+        </div>
+
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Điều hướng trang hướng dẫn">
+            <a class="pager-link" href="/huong-dan/bat-dau/">
+              <span class="label">Trước đó</span>
+              <span>01 · Bắt đầu</span>
+            </a>
+            <a class="pager-link pager-next" href="/huong-dan/phien/">
+              <span class="label">Tiếp theo</span>
+              <span>03 · Phiên làm việc</span>
+            </a>
+          </nav>
+        </footer>
+      </article>
+
+      <aside class="docs-toc" aria-label="Trên trang này">
+        <p class="label">Trên trang này</p>
+        <ul class="docs-toc-list">
+          <li><a href="#them-tai-khoan">Thêm Claude &amp; Codex</a></li>
+          <li><a href="#ba-che-do-danh-tinh">Ba chế độ danh tính</a></li>
+          <li><a href="#nguoi-giao-viec">Người giao việc &amp; chủ tài khoản</a></li>
+          <li><a href="#gemini-va-api">Gemini &amp; nhà cung cấp API</a></li>
+          <li><a href="#han-muc">Hạn mức &amp; Insights</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

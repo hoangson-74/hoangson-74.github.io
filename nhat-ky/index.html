@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhật ký phiên bản · Crew by Hoàng Sơn</title>
+  <meta name="description" content="Nhật ký các bản phát hành dòng 0.7.x của Crew cho Mac — mới nhất trên cùng.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Nhật ký phiên bản · Crew by Hoàng Sơn">
+  <meta property="og:description" content="Theo dõi các cải tiến mới trên từng phiên bản Crew 0.7.x.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/" aria-current="page">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/" aria-current="page">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <div class="container">
+        <p class="label">Nhật ký phiên bản</p>
+        <h1>Có gì mới trong Crew</h1>
+        <p class="lede">Tóm lược các thay đổi chính qua từng mốc 0.7.x, sắp xếp từ bản mới nhất trở xuống.</p>
+      </div>
+    </header>
+
+    <section class="section-tight" aria-label="Danh sách phiên bản">
+      <div class="container releases">
+        <!-- 0.8.0 -->
+        <article class="release" id="v0-8-0">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-8-0">0.8.0</a></h2>
+            <span class="pill pill-accent">Mới nhất</span>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Tìm nhanh, theo dõi việc và tiết kiệm hạn mức</p>
+            <ul class="release-list">
+              <li><strong>Tìm trong phiên (⌘F) và tìm toàn bộ:</strong> lọc theo dự án, tài khoản, hãng, thời gian; bấm kết quả mở đúng đoạn trong hội thoại.</li>
+              <li><strong>Chờ bạn:</strong> gom mọi phiên đang cần bạn duyệt, trả lời, bàn giao hoặc chưa đọc; thông báo macOS và số trên Dock.</li>
+              <li><strong>Ô soạn mạnh hơn:</strong> gõ <code>#</code> để nhắc phiên khác, ↑/↓ gọi lại prompt cũ, đoạn dán dài thu gọn, kéo sắp hàng chờ, thu hồi tin chen ngang, lệnh <code>/model tên</code>.</li>
+              <li><strong>Tiết kiệm hạn mức:</strong> cảnh báo khi phiên để lâu phải đọc lại nhiều token, bản ghi mỗi lần nén, bảng hạn mức chung mọi tài khoản, Insights lọc theo tài khoản và hãng.</li>
+              <li><strong>Quản lý dự án và nhóm phiên</strong>, tách phiên con, tự phát hiện phiên tạo ngoài Crew; nhãn rủi ro trên thẻ xin phép; giữ máy thức khi agent đang chạy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.9 -->
+        <article class="release" id="v0-7-9">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-9">0.7.9</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Cài là dùng ngay &amp; Gói thiết lập chuyển máy</p>
+            <p>Máy Mac mới chỉ cần giải nén Crew là có sẵn bộ máy để làm việc ngay, không cần cài môi trường dòng lệnh thủ công.</p>
+            <ul class="release-list">
+              <li><strong>Gói sẵn Claude Code và Codex trong bộ cài:</strong> quản lý nguồn, phiên bản, cập nhật hoặc quay lại bản gói sẵn trong <em>Cài đặt → Bộ máy AI</em>.</li>
+              <li><strong>Nút Tải Gemini chính thức:</strong> tải và kiểm tra chữ ký ứng dụng Gemini trực tiếp từ màn Bộ máy AI và Thiết lập máy.</li>
+              <li><strong>Màn Thiết lập máy 3 bước:</strong> kiểm tra bộ máy, đăng nhập tài khoản đầu tiên và tuỳ chọn nhập cấu hình từ máy cũ.</li>
+              <li><strong>Gói thiết lập <code>.crewpack</code>:</strong> xuất/nhập skill, quy tắc, plugin và MCP sang máy mới; tự động lọc bí mật, loại bỏ đăng nhập/lịch sử, sao lưu và cho phép hoàn tác.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.8 -->
+        <article class="release" id="v0-7-8">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-8">0.7.8</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Cải thiện độ chính xác lịch sử &amp; rà soát cuối</p>
+            <ul class="release-list">
+              <li>Giữ trọn vẹn chuỗi nút phân nhánh khi đọc lịch sử Claude Code, chỉ dựng lượt từ lời nhắn thật của người dùng và bỏ các dòng hệ thống/meta.</li>
+              <li>Hỗ trợ tốt hơn nhánh đã nén, tin chen ngang có định danh riêng và nhận diện tệp đã sửa trên định dạng mới.</li>
+              <li>Bảo toàn trạng thái nâng cấp từ các bản cũ (0.6.6 / 0.7.1) gồm hàng chờ, chế độ danh tính và tệp đăng nhập.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.7 -->
+        <article class="release" id="v0-7-7">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-7">0.7.7</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Plugin, hook, soát mã chỉ đọc, hoạt động hãng &amp; worktree Git</p>
+            <ul class="release-list">
+              <li>Thêm màn <strong>Plugin và hooks</strong> (<code>/plugins</code>, <code>/hooks</code>): cài, gỡ, bật/tắt plugin và nạp lại công cụ cho lượt mới; quản lý công tắc hook Claude và đọc danh sách hook Codex theo nguồn thực.</li>
+              <li>Thêm <strong>Tuỳ chọn chuyên sâu</strong> (<code>/native-options</code>): chọn kiểu trả lời và Chế độ nhanh trên Claude; chọn tìm kiếm web và tốc độ trên Codex.</li>
+              <li>Thêm <strong>Soát mã chỉ đọc</strong> (<code>/review</code>) và khu vực <strong>Hoạt động của hãng</strong> tách biệt cho tìm kiếm web, hook và tác vụ con.</li>
+              <li>Cho phép tạo <strong>bản làm việc Git riêng (worktree)</strong> kèm nhánh mới ngay khi mở phiên trong dự án Git.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.6 -->
+        <article class="release" id="v0-7-6">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-6">0.7.6</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Tên hiển thị Crew, nhập phiên gốc, rẽ nhánh &amp; tua lại có khôi phục tệp</p>
+            <ul class="release-list">
+              <li>Chính thức dùng tên hiển thị <strong>Crew</strong> trên giao diện.</li>
+              <li>Thêm <strong>Nhập phiên gốc</strong> ở thanh bên để xem trước và tiếp tục các phiên tạo ngoài Crew (Claude Code và Codex, kể cả phiên đã lưu trữ).</li>
+              <li>Thêm <strong>Lịch sử, rẽ nhánh và tua lại</strong> (<code>/fork</code>, <code>/rewind</code>): đặt tên mốc, rẽ nhánh độc lập, xem trước danh sách tệp sẽ khôi phục, cảnh báo tệp đã sửa thêm và phục hồi an toàn nếu bị gián đoạn.</li>
+              <li>Thêm <strong>Xuất toàn bộ hội thoại</strong> đầy đủ ra tệp văn bản, giữ chuẩn tiếng Việt, công cụ và đính kèm.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.4 -->
+        <article class="release" id="v0-7-4">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-4">0.7.4</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Ô soạn đầy đủ: lệnh /, skill, ảnh, @tệp, kế hoạch &amp; nén hội thoại</p>
+            <ul class="release-list">
+              <li>Bảng lệnh <code>/</code> trong ô soạn phân tuyến lệnh Hub và danh mục kỹ năng (skill) theo đúng hồ sơ/dự án; chọn rõ đường dẫn khi kỹ năng trùng tên.</li>
+              <li>Gửi ảnh và tệp đính kèm theo chuẩn từng hãng, sao chép cục bộ an toàn qua hàng chờ và mở lại app.</li>
+              <li>Tìm tệp bằng <code>@</code> hỗ trợ tiếng Việt có dấu và không dấu; tách riêng <strong>Thư mục bổ sung</strong> tham chiếu đọc khỏi cấp ghi.</li>
+              <li>Hiển thị <strong>Thẻ kế hoạch trực tiếp</strong> ở cột phải và hỗ trợ nén hội thoại theo giao thức gốc (<code>/compact</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.3 -->
+        <article class="release" id="v0-7-3">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-3">0.7.3</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Kết nối dịch vụ MCP, OAuth &amp; trộn cấu hình tài khoản phụ</p>
+            <ul class="release-list">
+              <li>Thêm màn <strong>Kết nối</strong> theo phiên và danh mục <strong>Tìm dịch vụ mới</strong>, hiển thị rõ nguồn, phạm vi và số công cụ sẵn sàng.</li>
+              <li>Hỗ trợ thêm máy chủ MCP HTTP/chương trình cục bộ, gắn connector cloud và đăng nhập OAuth trong tiến trình riêng có thể huỷ mà không ngắt chat.</li>
+              <li>Hoàn thiện cơ chế trộn kỹ năng, plugin và bộ nhớ an toàn cho chế độ <em>Tài khoản phụ cùng chủ</em> mà không chạm vào đăng nhập hay khoá bảo mật.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.2 -->
+        <article class="release" id="v0-7-2">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-2">0.7.2</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Phiên Claude trực tiếp hai chiều</p>
+            <ul class="release-list">
+              <li>Giữ tiến trình Claude Code nhận nhiều lượt liên tiếp, xếp hàng bằng <kbd>Enter</kbd>, chen ngang bằng <kbd>⌘Enter</kbd> và dừng lượt ngay khi cần.</li>
+              <li>Thẻ xin phép từng công cụ và thẻ câu hỏi nhiều lựa chọn hiển thị trực tiếp trong luồng hội thoại (dùng chung giao diện với Codex).</li>
+              <li>Tự cập nhật đồng hồ ngữ cảnh sau mỗi lượt thành công và cho phép thu hồi quyền công cụ ngay dưới ô soạn.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.1 -->
+        <article class="release" id="v0-7-1">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-1">0.7.1</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Giao diện tối Material &amp; ba chế độ danh tính</p>
+            <ul class="release-list">
+              <li>Bố cục tối Material gọn mắt: phiên mới giữa cửa sổ, thanh bên gom theo thư mục có ghim/tìm kiếm (<kbd>⌘B</kbd>) và cột thông tin phiên (<kbd>⌘I</kbd>).</li>
+              <li>Thêm ba chế độ danh tính cho tài khoản Claude/Codex (hồ sơ gốc, tài khoản phụ cùng chủ, hồ sơ riêng) và tách biệt người giao việc với chủ tài khoản.</li>
+              <li>Phiên mẹ truyền gói nhập việc gồm nhiệm vụ, quy trình dự án và mốc tiến độ xuống phiên con trực tiếp.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 0.7.0 -->
+        <article class="release" id="v0-7-0">
+          <div class="release-meta">
+            <h2 class="release-version"><a href="#v0-7-0">0.7.0</a></h2>
+          </div>
+          <div class="release-body">
+            <p class="release-title">Phiên Codex app-server &amp; đồng hồ ngữ cảnh</p>
+            <ul class="release-list">
+              <li>Chuyển phiên Codex sang giao thức <code>app-server</code> hai chiều: chữ chạy dần, chen ngang <kbd>⌘Enter</kbd>, xếp hàng <kbd>Enter</kbd>, dừng và thẻ xin phép trong lượt.</li>
+              <li>Bổ sung đồng hồ ngữ cảnh riêng cho từng phiên Claude Code và Codex.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

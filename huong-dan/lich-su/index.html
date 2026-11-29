@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử, rẽ nhánh &amp; tua lại · Hướng dẫn Crew</title>
+  <meta name="description" content="Hướng dẫn nhập phiên gốc từ Claude Code/Codex CLI, đặt tên mốc, rẽ nhánh, tua lại có khôi phục tệp an toàn và xuất toàn bộ hội thoại trong Crew.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Lịch sử, rẽ nhánh &amp; tua lại · Hướng dẫn Crew">
+  <meta property="og:description" content="Quay lại bất kỳ mốc nào với bản xem trước khôi phục tệp an toàn trên Crew.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Mục lục hướng dẫn">
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+        </ul>
+        <p class="label docs-nav-group">Khởi đầu</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+          <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+        </ul>
+        <p class="label docs-nav-group">Làm việc hằng ngày</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+          <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+          <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+          <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+          <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+          <li><a href="/huong-dan/lich-su/" aria-current="page"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+          <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+        </ul>
+        <p class="label docs-nav-group">Cài đặt &amp; Hỗ trợ</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+          <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+        </ul>
+      </aside>
+
+      <details class="docs-nav-mobile">
+        <summary>
+          <span>Mục lục hướng dẫn (08 · Lịch sử &amp; tua lại)</span>
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Mục lục hướng dẫn (di động)">
+          <ul class="docs-nav-list">
+            <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+            <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+            <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+            <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+            <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+            <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+            <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+            <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+            <li><a href="/huong-dan/lich-su/" aria-current="page"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+            <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+            <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+            <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="docs-main">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="/huong-dan/">Hướng dẫn</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Lịch sử, rẽ nhánh &amp; tua lại</span>
+        </nav>
+
+        <header class="docs-head">
+          <p class="label">08 · Làm việc hằng ngày</p>
+          <h1>Lịch sử, rẽ nhánh &amp; tua lại</h1>
+          <p class="lede">Nhập lại phiên từng chạy ngoài Crew, lưu mốc dễ nhớ, tách nhánh thử phương án mới và tua lại cả hội thoại lẫn tệp trong dự án một cách an toàn.</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="nhap-phien-goc">Nhập phiên gốc từ ngoài Crew</h2>
+          <p>Nếu bạn đã có các cuộc trò chuyện tạo từ Claude Code terminal hoặc ứng dụng/CLI Codex trên máy, bấm <strong>Nhập phiên gốc</strong> ở thanh bên trái:</p>
+          <ol>
+            <li>Chọn <strong>tài khoản</strong> (đúng hồ sơ chứa lịch sử cần nhập).</li>
+            <li>Lọc theo <strong>dự án</strong> hoặc bật xem cả các phiên Codex <em>Đã lưu trữ</em>.</li>
+            <li>Bấm vào một phiên để xem trước toàn bộ các lượt trao đổi (chưa gửi yêu cầu mới).</li>
+            <li>Bấm <strong>Nhập và mở phiên</strong>. Nếu phiên đó đã từng nhập trước đây (kể cả khi đang nằm trong Kho lưu trữ), Crew mở lại đúng phiên đã có mà không tạo bản trùng.</li>
+          </ol>
+
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.6-02-nhap-phien-goc.png" alt="Màn hình Nhập phiên gốc hiển thị danh sách phiên theo dự án và khung xem trước nội dung." width="800" height="600" loading="lazy">
+            </div>
+            <figcaption class="cap">Xem trước nội dung đầy đủ trước khi nhập phiên cũ vào Crew để tiếp tục bằng đúng hồ sơ.</figcaption>
+          </figure>
+
+          <h2 id="re-nhanh">Đặt tên mốc và rẽ nhánh (<code>/fork</code>)</h2>
+          <p>Mở từ menu tên phiên → <strong>Lịch sử, rẽ nhánh và tua lại…</strong> hoặc gõ <code>/fork</code> / <code>/rewind</code>:</p>
+          <ul>
+            <li><strong>Lưu mốc hội thoại:</strong> đặt tên rõ ràng (ví dụ <em>Phương án đã duyệt</em>) cho bất kỳ lượt nào để dễ quay lại sau này.</li>
+            <li><strong>Rẽ nhánh từ mốc:</strong> tạo một phiên mới giữ nguyên toàn bộ lịch sử tới hết lượt đã chọn, giúp bạn thử hướng đi khác mà không làm hỏng phiên gốc. Nhánh mới độc lập, không tự biến thành phiên con gửi báo cáo về phiên nguồn.</li>
+          </ul>
+
+          <h2 id="tua-lai-tep">Tua lại hội thoại và khôi phục tệp (<code>/rewind</code>)</h2>
+          <p>Trong cùng màn hình, chọn lượt bạn muốn quay lại trước khi nó xảy ra. Crew luôn hiện <strong>Xem trước khôi phục tệp</strong> trước khi chạm vào ổ đĩa:</p>
+          <ul>
+            <li>Liệt kê rõ từng tệp sẽ bị <em>Xoá tệp đã tạo</em>, <em>Tạo lại tệp đã xoá</em> hoặc <em>Trả về bản trước</em>.</li>
+            <li>Bạn có hộp chọn riêng <strong>Khôi phục các tệp ở trên</strong> — có thể chỉ tua hội thoại hoặc tua cả hội thoại lẫn tệp.</li>
+            <li><strong>Phạm vi theo dõi:</strong> chỉ theo dõi tệp thường bên trong thư mục dự án chính (tối đa 4.000 tệp, 8 MB/tệp, 64 MB/lượt; bỏ qua symlink và thư mục phụ thuộc).</li>
+            <li><strong>Phát hiện xung đột:</strong> nếu bạn đã tự sửa thêm tệp sau mốc đó, Crew cảnh báo rõ và chặn ghi đè tệp ngoài ý muốn; bạn vẫn có thể chỉ tua hội thoại hoặc xử lý xung đột trước.</li>
+            <li><strong>Tin chờ được bảo toàn:</strong> các tin đang xếp hàng không bị xoá mà được tạm dừng để bạn kiểm tra lại.</li>
+          </ul>
+
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.6-03-xem-truoc-khoi-phuc.png" alt="Màn hình Lịch sử và mốc khôi phục hiển thị danh sách tệp thay đổi cùng nút Rẽ nhánh từ mốc và Tua lại." width="820" height="620" loading="lazy">
+            </div>
+            <figcaption class="cap">Xem trước chính xác các tệp bị tác động trước khi xác nhận tua lại.</figcaption>
+          </figure>
+
+          <h2 id="phuc-hoi-bi-ngat">An toàn khi quá trình khôi phục bị gián đoạn</h2>
+          <p>Trước khi đổi lịch sử hoặc ghi tệp, Crew luôn lưu kế hoạch khôi phục và bản sao an toàn riêng. Nếu máy mất điện hoặc app đóng đột ngột giữa chừng, lần mở lại Crew sẽ hiển thị thanh phục hồi với hai lựa chọn rõ ràng: <strong>Tiếp tục khôi phục</strong> hoặc <strong>Giữ tệp hiện tại…</strong>.</p>
+
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.6-05-phuc-hoi-bi-ngat.png" alt="Thanh phục hồi khi quá trình khôi phục bị gián đoạn với các nút Xem kế hoạch phục hồi, Tiếp tục khôi phục và Giữ tệp hiện tại." width="820" height="230" loading="lazy">
+            </div>
+          </figure>
+
+          <h2 id="xuat-hoi-thoai">Xuất toàn bộ hội thoại</h2>
+          <p>Trong menu phiên, chọn xuất hội thoại để lưu toàn bộ nội dung ra tệp <code>.txt</code>. Bản xuất đọc đầy đủ mọi trang lịch sử, giữ chuẩn tiếng Việt có dấu, vai người nói, ghi chú công cụ và tên tệp đính kèm — không bị cắt gọn như bản bàn giao.</p>
+        </div>
+
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Điều hướng trang hướng dẫn">
+            <a class="pager-link" href="/huong-dan/ket-noi/">
+              <span class="label">Trước đó</span>
+              <span>07 · Kết nối, MCP &amp; plugin</span>
+            </a>
+            <a class="pager-link pager-next" href="/huong-dan/quyen/">
+              <span class="label">Tiếp theo</span>
+              <span>09 · Quyền &amp; thẻ xin phép</span>
+            </a>
+          </nav>
+        </footer>
+      </article>
+
+      <aside class="docs-toc" aria-label="Trên trang này">
+        <p class="label">Trên trang này</p>
+        <ul class="docs-toc-list">
+          <li><a href="#nhap-phien-goc">Nhập phiên gốc</a></li>
+          <li><a href="#re-nhanh">Đặt mốc &amp; rẽ nhánh</a></li>
+          <li><a href="#tua-lai-tep">Tua lại &amp; khôi phục tệp</a></li>
+          <li><a href="#phuc-hoi-bi-ngat">Khi khôi phục bị ngắt</a></li>
+          <li><a href="#xuat-hoi-thoai">Xuất toàn bộ hội thoại</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

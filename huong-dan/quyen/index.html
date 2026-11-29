@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quyền &amp; thẻ xin phép · Hướng dẫn Crew</title>
+  <meta name="description" content="Hiểu rõ các mức quyền trong Crew, cách duyệt thẻ xin phép công cụ, trả lời thẻ câu hỏi nhiều lựa chọn và thu hồi quyền đã cấp.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Quyền &amp; thẻ xin phép · Hướng dẫn Crew">
+  <meta property="og:description" content="Kiểm soát chặt chẽ phạm vi hành động của từng agent bằng mức quyền và thẻ xin phép ngay trong hội thoại.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Mục lục hướng dẫn">
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+        </ul>
+        <p class="label docs-nav-group">Khởi đầu</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+          <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+        </ul>
+        <p class="label docs-nav-group">Làm việc hằng ngày</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+          <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+          <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+          <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+          <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+          <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+          <li><a href="/huong-dan/quyen/" aria-current="page"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+        </ul>
+        <p class="label docs-nav-group">Cài đặt &amp; Hỗ trợ</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+          <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+        </ul>
+      </aside>
+
+      <details class="docs-nav-mobile">
+        <summary>
+          <span>Mục lục hướng dẫn (09 · Quyền &amp; thẻ xin phép)</span>
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Mục lục hướng dẫn (di động)">
+          <ul class="docs-nav-list">
+            <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+            <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+            <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+            <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+            <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+            <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+            <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+            <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+            <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+            <li><a href="/huong-dan/quyen/" aria-current="page"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+            <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+            <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="docs-main">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="/huong-dan/">Hướng dẫn</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Quyền &amp; thẻ xin phép</span>
+        </nav>
+
+        <header class="docs-head">
+          <p class="label">09 · Làm việc hằng ngày</p>
+          <h1>Quyền &amp; thẻ xin phép</h1>
+          <p class="lede">Chủ động chọn mức tự do của agent theo từng phiên, duyệt rõ từng lệnh/tệp trước khi chạy và thu hồi quyền đã cấp bất cứ lúc nào.</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="cac-muc-quyen">Các mức quyền trong phiên</h2>
+          <p>Bạn chọn mức quyền ngay thanh dưới ô soạn (hoặc trong cột thông tin bên phải). Crew chỉ hiển thị các chế độ mà bộ máy của hãng thực sự hỗ trợ:</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Mức quyền</th>
+                  <th scope="col">Phạm vi hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Chỉ đọc</strong></td>
+                  <td>Agent chỉ được đọc tài liệu và phân tích; không được sửa tệp hay chạy lệnh làm thay đổi dữ liệu.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hỏi trước</strong></td>
+                  <td>Agent hỏi xác nhận của bạn bằng thẻ xin phép trước khi thực hiện thao tác sửa tệp, chạy lệnh hoặc gọi công cụ bên ngoài.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sửa file</strong></td>
+                  <td>Cho phép agent chỉnh sửa tệp trong thư mục dự án (và thư mục bổ sung đã cấp ghi), vẫn hỏi khi cần chạy lệnh ngoài phạm vi đó.</td>
+                </tr>
+                <tr>
+                  <td><strong>Chế độ nâng cao / Tự động</strong></td>
+                  <td>Chỉ xuất hiện khi CLI của hãng công bố chế độ tương ứng; hãy cân nhắc kỹ phạm vi dự án trước khi bật.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="the-xin-phep">Thẻ xin phép &amp; thẻ câu hỏi trong hội thoại</h2>
+          <p>Khi agent cần bạn duyệt một thao tác (như chạy lệnh terminal, sửa tệp hoặc gọi công cụ MCP), một <strong>thẻ xin phép</strong> xuất hiện trực tiếp trong luồng hội thoại:</p>
+          <ul>
+            <li>Bạn thấy rõ tên công cụ, tham số hoặc nội dung lệnh sắp chạy.</li>
+            <li>Chọn <strong>Cho phép lần này</strong>, <strong>Cho phép trong phiên</strong> hoặc <strong>Từ chối</strong> (có thể kèm lời nhắn giải thích).</li>
+            <li>Nếu bạn bấm <strong>Dừng</strong> giữa chừng, toàn bộ thẻ xin phép đang chờ trong lượt đó tự động hết hiệu lực.</li>
+          </ul>
+          <p>Khi Claude hoặc Codex cần hỏi làm rõ yêu cầu của bạn, Crew dùng chung một <strong>thẻ câu hỏi nhiều lựa chọn</strong> (hỗ trợ chọn một hoặc nhiều phương án và nhập câu trả lời riêng).</p>
+
+          <h2 id="ghi-nho-va-thu-hoi">Ghi nhớ &amp; thu hồi quyền đã cấp</h2>
+          <p>Mọi quyết định cấp quyền đều gắn chặt với đúng <strong>phiên và hồ sơ</strong> hiện tại:</p>
+          <ul>
+            <li>Danh sách công cụ đã cho phép trong phiên và nút <strong>Thu hồi</strong> nằm ngay dưới ô soạn để bạn rút lại quyền chỉ bằng một cú bấm.</li>
+            <li>Quyền <strong>nhắn tin giữa các phiên</strong> và <strong>đề xuất mở phiên con</strong> cũng có nút thu hồi độc lập.</li>
+            <li>Các lượt <strong>Soát mã (<code>/review</code>)</strong> luôn bị khoá ở chế độ chỉ đọc và không bao giờ kế thừa quyền ghi hay quyền chạy lệnh bạn từng cấp cho phiên trước đó.</li>
+          </ul>
+
+          <div class="callout">
+            <p class="callout-title">Quyền thư mục bổ sung</p>
+            <p>Khi thêm thư mục ngoài dự án chính, thư mục đánh dấu <em>Tham chiếu đọc</em> không bao giờ được đưa vào vùng cấp ghi của Claude hoặc Codex. Chỉ thư mục đánh dấu <em>Cho phép ghi</em> mới có hiệu lực khi phiên ở quyền <em>Sửa file</em>.</p>
+          </div>
+        </div>
+
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Điều hướng trang hướng dẫn">
+            <a class="pager-link" href="/huong-dan/lich-su/">
+              <span class="label">Trước đó</span>
+              <span>08 · Lịch sử, rẽ nhánh &amp; tua lại</span>
+            </a>
+            <a class="pager-link pager-next" href="/huong-dan/goi-thiet-lap/">
+              <span class="label">Tiếp theo</span>
+              <span>10 · Gói thiết lập (.crewpack)</span>
+            </a>
+          </nav>
+        </footer>
+      </article>
+
+      <aside class="docs-toc" aria-label="Trên trang này">
+        <p class="label">Trên trang này</p>
+        <ul class="docs-toc-list">
+          <li><a href="#cac-muc-quyen">Các mức quyền</a></li>
+          <li><a href="#the-xin-phep">Thẻ xin phép &amp; câu hỏi</a></li>
+          <li><a href="#ghi-nho-va-thu-hoi">Ghi nhớ &amp; thu hồi quyền</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gói thiết lập (.crewpack) · Hướng dẫn Crew</title>
+  <meta name="description" content="Cách xuất và nhập Gói thiết lập (.crewpack) trên Crew để chuyển toàn bộ skill, quy tắc, plugin và MCP sang máy Mac mới mà không mang theo mật khẩu hay token.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Gói thiết lập (.crewpack) · Hướng dẫn Crew">
+  <meta property="og:description" content="Chuyển cấu hình Crew từ máy cũ sang máy mới nhanh chóng và an toàn với .crewpack.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Mục lục hướng dẫn">
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+        </ul>
+        <p class="label docs-nav-group">Khởi đầu</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+          <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+        </ul>
+        <p class="label docs-nav-group">Làm việc hằng ngày</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+          <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+          <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+          <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+          <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+          <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+          <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+        </ul>
+        <p class="label docs-nav-group">Cài đặt &amp; Hỗ trợ</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/goi-thiet-lap/" aria-current="page"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+          <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+        </ul>
+      </aside>
+
+      <details class="docs-nav-mobile">
+        <summary>
+          <span>Mục lục hướng dẫn (10 · Gói thiết lập)</span>
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Mục lục hướng dẫn (di động)">
+          <ul class="docs-nav-list">
+            <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+            <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+            <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+            <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+            <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+            <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+            <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+            <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+            <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+            <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+            <li><a href="/huong-dan/goi-thiet-lap/" aria-current="page"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+            <li><a href="/huong-dan/khac-phuc/"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="docs-main">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="/huong-dan/">Hướng dẫn</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Gói thiết lập (.crewpack)</span>
+        </nav>
+
+        <header class="docs-head">
+          <p class="label">10 · Cài đặt &amp; Hỗ trợ</p>
+          <h1>Gói thiết lập (.crewpack)</h1>
+          <p class="lede">Xuất toàn bộ kỹ năng, quy tắc, plugin và cấu hình MCP từ máy cũ sang máy Mac mới trong vài phút — tự động lọc sạch mật khẩu và token.</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="xuat-goi">Xuất gói từ máy cũ</h2>
+          <p>Mở <strong>Cài đặt → Gói thiết lập → Xuất</strong>:</p>
+          <ol>
+            <li>Chọn tài khoản hoặc hồ sơ nguồn (hồ sơ gốc <code>~/.claude</code>, <code>~/.codex</code> hoặc một hồ sơ tài khoản Crew).</li>
+            <li>Đánh dấu những nhóm bạn muốn đóng gói và xem trước danh sách tệp kèm dung lượng.</li>
+            <li>Xuất ra tệp ZIP có đuôi <code>.crewpack</code> (đi kèm <code>manifest.json</code> chứa mã kiểm tra SHA-256 của từng tệp).</li>
+          </ol>
+
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.9-03-xuat-goi.png" alt="Màn Xuất gói thiết lập với danh sách phần được chọn và dung lượng." width="1080" height="720" loading="lazy">
+            </div>
+            <figcaption class="cap">Xuất gói: chọn hồ sơ nguồn và từng phần cần mang theo.</figcaption>
+          </figure>
+
+          <h2 id="co-va-khong-co">Cái gì có và KHÔNG có trong gói</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Nhóm</th>
+                  <th scope="col">Có trong gói (theo lựa chọn)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Code</strong></td>
+                  <td><code>skills/</code>, <code>agents/</code>, <code>commands/</code>, <code>output-styles/</code>, <code>CLAUDE.md</code>, <code>settings.json</code> (đã lọc bí mật), danh sách plugin &amp; marketplace (không chép cache), phần <code>mcpServers</code> (đã lọc bí mật) và script hook nội bộ.</td>
+                </tr>
+                <tr>
+                  <td><strong>Codex</strong></td>
+                  <td><code>skills/</code>, <code>rules/</code>, <code>AGENTS.md</code>, <code>config.toml</code> (đã lọc bí mật) và danh sách plugin.</td>
+                </tr>
+                <tr>
+                  <td><strong>Crew</strong></td>
+                  <td>Cấu trúc tài khoản (chỉ tên, hãng, model, chế độ danh tính — không có phiên đăng nhập), tuỳ chọn chung và cấu hình MCP Crew. Hồ sơ người dùng (<code>userProfile</code>) là hộp chọn riêng mặc định tắt.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ghi nhớ (tuỳ chọn)</strong></td>
+                  <td>Thư mục ghi nhớ của Claude và Codex là hộp chọn riêng, <strong>mặc định tắt</strong> — chỉ nên bật khi bạn tự chuyển sang máy mới của chính mình.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warn">
+            <p class="callout-title">Những gì LUÔN bị loại khỏi gói thiết lập</p>
+            <p>Crew <strong>không bao giờ</strong> đóng gói tệp đăng nhập (<code>.credentials.json</code>, <code>auth.json</code>), Keychain, cơ sở dữ liệu <code>.sqlite</code>, lịch sử hội thoại (<code>history</code>, <code>sessions</code>, <code>*.jsonl</code>), cache, nhật ký (log) hay khoá cá nhân. Mọi chuỗi giống token, khoá API, mật khẩu trong tệp cấu hình đều bị thay bằng <code>&lt;&lt;CẦN NHẬP LẠI&gt;&gt;</code> để máy mới tự điền lại khi nhập. Đường dẫn chứa thư mục HOME cũ được chuẩn hoá sang <code>~</code>.</p>
+          </div>
+
+          <h2 id="nhap-goi">Nhập gói trên máy mới</h2>
+          <p>Bạn có thể nhập ngay ở bước 3 của màn <strong>Thiết lập máy</strong> lần đầu hoặc vào <strong>Cài đặt → Gói thiết lập → Nhập</strong>:</p>
+          <ol>
+            <li>Chọn tệp <code>.crewpack</code>. Crew kiểm tra mã SHA-256 từng tệp và chặn mọi đường dẫn không hợp lệ.</li>
+            <li>Xem trước nội dung theo nhóm và chọn hồ sơ đích (hồ sơ gốc hoặc tài khoản Crew).</li>
+            <li>Với các tệp bị trùng trên máy mới, chọn rõ từng mục: <strong>Giữ bản hiện có</strong>, <strong>Thay bằng bản trong gói</strong> hoặc <strong>Giữ cả hai</strong>.</li>
+            <li>Điền lại những giá trị bí mật được đánh dấu cần nhập (nếu có) và xác nhận cài lại danh sách plugin từ marketplace.</li>
+          </ol>
+
+          <figure class="shot">
+            <div class="shot-frame shot-dialog">
+              <img src="/assets/img/crew-0.7.9-04-nhap-goi.png" alt="Màn Nhập gói thiết lập: xem trước theo nhóm, chọn hồ sơ đích, xử lý tệp trùng." width="1080" height="780" loading="lazy">
+            </div>
+            <figcaption class="cap">Nhập gói: xem trước, chọn cách xử lý tệp trùng, Crew sao lưu trước khi ghi.</figcaption>
+          </figure>
+
+          <h2 id="sao-luu-hoan-tac">Sao lưu tự động &amp; hoàn tác</h2>
+          <p>Trước khi ghi bất kỳ tệp nào lên máy nhận, Crew luôn sao lưu bản cũ vào thư mục dự phòng nội bộ trên máy Mac và hiển thị nút <strong>Hoàn tác</strong> để bạn trả lại nguyên trạng cũ nếu đổi ý.</p>
+        </div>
+
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Điều hướng trang hướng dẫn">
+            <a class="pager-link" href="/huong-dan/quyen/">
+              <span class="label">Trước đó</span>
+              <span>09 · Quyền &amp; thẻ xin phép</span>
+            </a>
+            <a class="pager-link pager-next" href="/huong-dan/khac-phuc/">
+              <span class="label">Tiếp theo</span>
+              <span>11 · Khắc phục sự cố</span>
+            </a>
+          </nav>
+        </footer>
+      </article>
+
+      <aside class="docs-toc" aria-label="Trên trang này">
+        <p class="label">Trên trang này</p>
+        <ul class="docs-toc-list">
+          <li><a href="#xuat-goi">Xuất gói từ máy cũ</a></li>
+          <li><a href="#co-va-khong-co">Cái gì có &amp; không có</a></li>
+          <li><a href="#nhap-goi">Nhập gói trên máy mới</a></li>
+          <li><a href="#sao-luu-hoan-tac">Sao lưu &amp; hoàn tác</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

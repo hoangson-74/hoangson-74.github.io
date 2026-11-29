@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính năng · Crew by Hoàng Sơn</title>
+  <meta name="description" content="Toàn bộ tính năng của Crew: nhiều tài khoản AI, bàn giao xuyên hãng, nhiều agent cộng tác, phiên Claude Code và Codex gốc, MCP, lịch sử tua lại tệp và gói thiết lập.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Tính năng · Crew by Hoàng Sơn">
+  <meta property="og:description" content="Khám phá 12 nhóm tính năng đầy đủ trên Crew cho Mac.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/" aria-current="page">Tính năng</a>
+        <a href="/huong-dan/">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/" aria-current="page">Tính năng</a>
+              <a href="/huong-dan/">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <div class="container">
+        <p class="label">Tính năng</p>
+        <h1>Mọi thứ cần thiết để điều phối nhiều AI trên Mac.</h1>
+        <p class="lede">Tổ chức theo 12 nhóm từ quản lý tài khoản, bàn giao xuyên hãng, cộng tác nhiều agent tới đầy đủ giao thức gốc của Claude Code và Codex.</p>
+      </div>
+    </header>
+
+    <nav class="page-index" aria-label="Mục lục tính năng">
+      <div class="container">
+        <ul class="page-index-list">
+          <li><a href="#tai-khoan">Tài khoản &amp; hạn mức</a></li>
+          <li><a href="#ban-giao">Bàn giao</a></li>
+          <li><a href="#nhieu-agent">Nhiều agent</a></li>
+          <li><a href="#phien-claude">Phiên Claude</a></li>
+          <li><a href="#phien-codex">Phiên Codex</a></li>
+          <li><a href="#gemini-api">Gemini &amp; API</a></li>
+          <li><a href="#o-soan">Ô soạn</a></li>
+          <li><a href="#ket-noi">Kết nối &amp; MCP</a></li>
+          <li><a href="#lich-su">Lịch sử &amp; tua lại</a></li>
+          <li><a href="#chuyen-sau">Plugin, hook &amp; soát mã</a></li>
+          <li><a href="#goi-thiet-lap">Cài đặt &amp; gói thiết lập</a></li>
+          <li><a href="#rieng-tu-sap-co">Riêng tư &amp; Sắp có</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 1. Tài khoản & hạn mức -->
+    <section class="section" id="tai-khoan" aria-labelledby="tai-khoan-h">
+      <div class="container feature">
+        <div class="feature-text">
+          <p class="label">01 · Tài khoản &amp; hạn mức</p>
+          <h2 id="tai-khoan-h">Nhiều tài khoản cùng lúc, danh tính tách bạch</h2>
+          <p>Thêm bao nhiêu tài khoản tuỳ nhu cầu — kể cả hai hoặc nhiều tài khoản Claude Code hay Codex đăng nhập song song. Mỗi phiên gắn với một tài khoản và trừ đúng hạn mức của tài khoản đó.</p>
+          <ul class="feature-points">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Ba chế độ danh tính cho Claude và Codex:</strong> dùng hồ sơ gốc trên máy, tài khoản phụ cùng chủ (dùng chung kỹ năng/quy tắc nhưng tách đăng nhập), hoặc hồ sơ riêng hoàn toàn.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Phân biệt vai trò rõ ràng:</strong> tên người giao việc độc lập với chủ tài khoản đang phụ trách phiên.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Hạn mức &amp; Insights:</strong> xem mốc làm mới hạn mức 5 giờ / tuần do hãng cung cấp và thống kê token theo từng lượt trong mục Insights.</span></li>
+          </ul>
+          <a class="link-arrow" href="/huong-dan/tai-khoan/">Xem hướng dẫn Tài khoản <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="/assets/img/crew-phien.png" alt="Giao diện Crew với cột Môi trường hiển thị tài khoản, danh tính hồ sơ riêng, ngữ cảnh và hạn mức." width="1420" height="820" loading="lazy">
+          </div>
+          <figcaption class="cap">Thông tin tài khoản, chế độ danh tính, kỹ năng/ghi nhớ hiện có và hạn mức gói hiển thị rõ ở cột bên phải.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Bàn giao -->
+    <section class="section band" id="ban-giao" aria-labelledby="ban-giao-h">
+      <div class="container feature is-flip">
+        <div class="feature-text">
+          <p class="label">02 · Bàn giao khi hết hạn mức</p>
+          <h2 id="ban-giao-h">Đổi tài khoản hoặc đổi hãng ngay giữa phiên</h2>
+          <p>Khi một gói chạm trần hoặc bạn muốn giao bước tiếp theo cho một hãng phù hợp hơn, bấm <strong>Bàn giao</strong> để tiếp tục ngay trên tài khoản mới.</p>
+          <ul class="feature-points">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Xuyên hãng mượt mà:</strong> chuyển qua lại giữa Claude Code, Codex và Gemini mà không cần tóm tắt thủ công.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Mang đủ mạch công việc:</strong> ưu tiên mốc tiến độ agent đã lưu, kèm mục tiêu, yêu cầu gần nhất, kết quả vừa xong và toàn bộ tin đang chờ.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Xem trước trước khi chuyển:</strong> bạn luôn thấy rõ bản bàn giao sẽ gửi gì sang tài khoản nhận.</span></li>
+          </ul>
+          <a class="link-arrow" href="/huong-dan/ban-giao/">Xem hướng dẫn Bàn giao <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="/assets/img/crew-0.7.6-01-phien-va-loi-vao.png" alt="Phiên đang chạy nhiều lượt hiển thị số lượt, tin chờ và nút Bàn giao." width="1420" height="820" loading="lazy">
+          </div>
+          <figcaption class="cap">Mọi lượt trao đổi và hàng đợi tin nhắn được giữ nguyên khi chuyển sang tài khoản hoặc hãng mới.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Nhiều agent -->
+    <section class="section" id="nhieu-agent" aria-labelledby="nhieu-agent-h">
+      <div class="container feature">
+        <div class="feature-text">
+          <p class="label">03 · Nhiều agent làm việc cùng nhau</p>
+          <h2 id="nhieu-agent-h">Điều phối đội ngũ phiên từ phiên chính</h2>
+          <p>Tận dụng điểm mạnh của từng tài khoản trong cùng một dự án thông qua đường dây nội bộ của Crew.</p>
+          <ul class="feature-points">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Nhắn tin giữa các phiên:</strong> một phiên có thể trao đổi hoặc nhờ phiên khác rà soát; danh sách tin cậy quản lý theo từng chiều gửi và thu hồi được ngay.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Mở phiên con có duyệt:</strong> phiên chính đề xuất tạo phiên con bằng tài khoản khác, hiển thị thẻ duyệt trước khi khởi chạy và tự nhận báo cáo khi xong.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Gói nhập việc &amp; cập nhật nhiệm vụ:</strong> phiên mẹ truyền rõ nhiệm vụ, quy trình dự án và mốc tiến độ xuống phiên con trực tiếp.</span></li>
+          </ul>
+          <a class="link-arrow" href="/huong-dan/nhieu-agent/">Xem hướng dẫn Nhiều agent <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="/assets/img/crew-01-phien-va-hoat-dong.png" alt="Phiên làm việc hiển thị Đường dây Crew, trạng thái tác vụ con và các bước đối chiếu." width="1420" height="900" loading="lazy">
+          </div>
+          <figcaption class="cap">Các phiên phối hợp qua Đường dây Crew trong khi hoạt động con gốc của từng hãng vẫn được theo dõi tách biệt.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 & 5. Phiên Claude & Phiên Codex -->
+    <section class="section band" id="phien-claude" aria-labelledby="claude-codex-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">04 &amp; 05 · Giao thức hai chiều gốc</p>
+          <h2 id="claude-codex-h">Đầy đủ sức mạnh phiên Claude Code và Codex</h2>
+          <p class="lede">Mỗi hãng chạy trên giao thức điều khiển gốc của chính nó, giữ nguyên trải nghiệm mượt mà, chữ chạy dần và kiểm soát quyền chặt chẽ.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card card-lg">
+            <p class="label">04 · Phiên Claude Code</p>
+            <h3 class="h3">Tiến trình sống, đổi nhanh model &amp; quyền</h3>
+            <ul class="feature-points">
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Giữ tiến trình trực tiếp nhận nhiều lượt, chen ngang bằng <kbd>⌘Enter</kbd>, xếp hàng bằng <kbd>Enter</kbd> và dừng ngay khi cần.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Thẻ xin phép từng công cụ, câu hỏi nhiều lựa chọn và chế độ quyền đúng theo CLI.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Đổi model/quyền ngay trên phiên đang sống, chọn kiểu trả lời (Output Style) và Chế độ nhanh theo model hỗ trợ.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Đồng hồ ngữ cảnh tự cập nhật sau mỗi lượt, nút đọc chi tiết <code>/context</code> và điều khiển Chrome theo phiên.</span></li>
+            </ul>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-04-tuy-chon-claude.png" alt="Tuỳ chọn chuyên sâu của phiên Claude: Kiểu trả lời và Chế độ nhanh." width="540" height="330" loading="lazy">
+              </div>
+              <figcaption class="cap">Tuỳ chọn chuyên sâu cho phiên Claude: chọn kiểu trả lời và Chế độ nhanh theo khả năng của model.</figcaption>
+            </figure>
+          </div>
+
+          <div class="card card-lg" id="phien-codex">
+            <p class="label">05 · Phiên Codex</p>
+            <h3 class="h3">Chạy qua app-server gốc của Codex</h3>
+            <ul class="feature-points">
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Chữ chạy dần, chen ngang <kbd>⌘Enter</kbd>, xếp hàng <kbd>Enter</kbd>, thẻ duyệt lệnh/sửa tệp và thẻ câu hỏi dùng chung giao diện.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Chọn model, mức suy luận, tốc độ (service tier) và chế độ tìm kiếm web (theo hồ sơ, tắt, bộ nhớ đệm, trực tiếp).</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Đồng hồ ngữ cảnh riêng, ghi nhận chính xác token từng lượt nối tiếp trong Insights.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Soát mã trực tiếp (inline review) theo thay đổi, nhánh, commit hoặc yêu cầu riêng.</span></li>
+            </ul>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-05-tuy-chon-codex.png" alt="Tuỳ chọn chuyên sâu của phiên Codex: Tìm kiếm web và Tốc độ." width="540" height="340" loading="lazy">
+              </div>
+              <figcaption class="cap">Tuỳ chọn chuyên sâu cho phiên Codex: kiểm soát tìm kiếm web và mức tốc độ cho lượt tiếp theo.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Gemini & API -->
+    <section class="section" id="gemini-api" aria-labelledby="gemini-api-h">
+      <div class="container split">
+        <div>
+          <p class="label">06 · Gemini &amp; Nhà cung cấp API</p>
+          <h2 id="gemini-api-h">Mở rộng đội ngũ ra ngoài Claude và Codex</h2>
+          <p class="mt-4">Bên cạnh hai bộ máy gói sẵn, Crew tích hợp sẵn đường kết nối tới Gemini trên Mac và hàng loạt nhà cung cấp API để bạn linh hoạt chọn công cụ cho từng đầu việc.</p>
+          <p class="mt-4"><a class="link-arrow" href="/huong-dan/tai-khoan/#gemini-va-api">Hướng dẫn thêm Gemini và API <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+        <ul class="leaves">
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+            <div>
+              <strong>Gemini trên Mac</strong>
+              <span>Dùng tài khoản Google qua ứng dụng Gemini chính thức trên Mac; có nút <strong>Tải Gemini</strong> ngay trong màn Bộ máy AI và Thiết lập máy.</span>
+            </div>
+          </li>
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l3 3-3 3M13 15h3"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+            <div>
+              <strong>API trực tiếp (hỗ trợ)</strong>
+              <span>Hỗ trợ kết nối bằng khoá API của Claude API, OpenAI API, Gemini API và Grok (xAI). Khoá lưu an toàn trong Keychain macOS.</span>
+            </div>
+          </li>
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></svg>
+            <div>
+              <strong>Chuẩn tương thích OpenAI (hỗ trợ)</strong>
+              <span>Hỗ trợ kết nối các dịch vụ và máy chủ cục bộ theo chuẩn OpenAI như OpenRouter, DeepSeek, Qwen, Mistral, Groq, Ollama hay LM Studio.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Ô soạn -->
+    <section class="section band" id="o-soan" aria-labelledby="o-soan-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">07 · Ô soạn thông minh</p>
+          <h2 id="o-soan-h">Gõ nhanh, đính kèm gọn, kiểm soát chặt phạm vi tệp</h2>
+          <p class="lede">Ô soạn gốc hỗ trợ tốt bộ gõ tiếng Việt trên macOS, kèm bảng lệnh <code>/</code>, kỹ năng, tìm tệp <code>@</code>, đính kèm ảnh và quản lý thư mục bổ sung.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.7.4-02-lenh-va-ky-nang.png" alt="Bảng lệnh trong phiên hiển thị /model, /effort, /context, /status, /usage, /compact, /mcp, /skills." width="590" height="460" loading="lazy">
+              </div>
+              <figcaption class="cap"><strong>Bảng lệnh <code>/</code> và kỹ năng:</strong> gõ <code>/</code> hoặc bấm dấu <code>+</code> để gọi lệnh Hub (đổi model, xem ngữ cảnh, nén hội thoại) hoặc chọn đúng kỹ năng (skill) của dự án và tài khoản.</figcaption>
+            </figure>
+          </div>
+
+          <div class="card">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.7.4-03-thu-muc-bo-sung.png" alt="Cửa sổ Thư mục bổ sung tách biệt Tham chiếu đọc và Cho phép ghi." width="560" height="290" loading="lazy">
+              </div>
+              <figcaption class="cap"><strong>Thư mục bổ sung rõ quyền:</strong> tách riêng thư mục <em>Tham chiếu đọc</em> và thư mục <em>Cho phép ghi</em> (chỉ có hiệu lực khi phiên ở quyền Sửa file).</figcaption>
+            </figure>
+            <figure class="shot mt-6">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.7.4-04-chi-dan-va-bo-nho.png" alt="Thông tin Chỉ dẫn và nguồn bộ nhớ hiển thị tệp AGENTS.md và lệnh /init." width="540" height="330" loading="lazy">
+              </div>
+              <figcaption class="cap"><strong>Chỉ dẫn &amp; bộ nhớ:</strong> mở đọc nhanh các tệp quy tắc dự án (<code>CLAUDE.md</code>, <code>AGENTS.md</code>) hoặc dùng <code>/init</code> để nhờ agent khởi tạo.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="mt-6"><a class="link-arrow" href="/huong-dan/o-soan/">Xem hướng dẫn Ô soạn chi tiết <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- 8. Kết nối & MCP -->
+    <section class="section" id="ket-noi" aria-labelledby="ket-noi-h">
+      <div class="container feature">
+        <div class="feature-text">
+          <p class="label">08 · Kết nối &amp; MCP</p>
+          <h2 id="ket-noi-h">Thêm dịch vụ, đăng nhập OAuth và kiểm soát theo phiên</h2>
+          <p>Kết nối tài liệu, công cụ quản lý việc và dịch vụ ngoài trực tiếp qua MCP mà không phải sửa tệp cấu hình bằng tay.</p>
+          <ul class="feature-points">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Danh sách theo phiên:</strong> hiện rõ từng dịch vụ đang bật, tắt, cần đăng nhập hay do tổ chức quản lý cùng số công cụ sẵn sàng.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Tìm và thêm linh hoạt:</strong> chọn từ danh mục dịch vụ, tự nhập địa chỉ HTTP hoặc lệnh chạy cục bộ (stdio), hoặc gắn connector cloud trên claude.ai.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>OAuth tách tiến trình:</strong> mở trình duyệt hãng để xác thực, có nút Hủy đăng nhập mà không làm gián đoạn cuộc trò chuyện đang mở.</span></li>
+          </ul>
+          <a class="link-arrow" href="/huong-dan/ket-noi/">Xem hướng dẫn Kết nối &amp; MCP <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame shot-dialog">
+            <img src="/assets/img/crew-0.7.3-03-dang-xac-thuc.png" alt="Màn hình Kết nối đang xác thực OAuth trong trình duyệt của hãng với nút Hủy đăng nhập và ô dán URL quay về." width="760" height="640" loading="lazy">
+          </div>
+          <figcaption class="cap">Luồng đăng nhập OAuth cho phép huỷ ngay hoặc dán URL quay về khi cần, sau đó tự đọc lại danh sách công cụ.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. Lịch sử & tua lại -->
+    <section class="section band" id="lich-su" aria-labelledby="lich-su-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">09 · Lịch sử, rẽ nhánh &amp; tua lại tệp</p>
+          <h2 id="lich-su-h">Làm việc an tâm với mốc khôi phục từng lượt</h2>
+          <p class="lede">Nhập lại các phiên đã tạo ở CLI ngoài app, đặt tên mốc quan trọng, tách nhánh thử nghiệm và tua lại cả hội thoại lẫn tệp trong dự án.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.7.6-02-nhap-phien-goc.png" alt="Màn hình Nhập phiên gốc: chọn tài khoản, lọc theo dự án, xem trước nội dung và bấm Nhập và mở phiên." width="800" height="600" loading="lazy">
+              </div>
+              <figcaption class="cap"><strong>Nhập phiên gốc:</strong> duyệt lại lịch sử Claude Code hoặc Codex (kể cả phiên đã lưu trữ), xem trước nội dung rồi nhập vào Crew đúng hồ sơ gốc.</figcaption>
+            </figure>
+          </div>
+          <div class="card">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-0.7.6-04-tep-da-sua-them.png" alt="Cảnh báo tệp đã sửa thêm trong màn hình xem trước khôi phục." width="820" height="620" loading="lazy">
+              </div>
+              <figcaption class="cap"><strong>Phát hiện xung đột tệp:</strong> nếu tệp đã được chỉnh tay sau mốc đó, Crew cảnh báo rõ để tránh ghi đè ngoài ý muốn; bạn vẫn có thể chỉ tua hội thoại.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="mt-6"><a class="link-arrow" href="/huong-dan/lich-su/">Xem hướng dẫn Lịch sử &amp; Tua lại <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- 10. Plugin, hook, agent con, soát mã & worktree -->
+    <section class="section" id="chuyen-sau" aria-labelledby="chuyen-sau-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">10 · Công cụ chuyên sâu</p>
+          <h2 id="chuyen-sau-h">Plugin, hook, soát mã chỉ đọc và worktree Git</h2>
+          <p class="lede">Mở nhanh từ menu phiên hoặc các lệnh <code>/plugins</code>, <code>/hooks</code>, <code>/review</code>, <code>/agents</code>.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3 class="h4">Quản lý Plugin &amp; Hook</h3>
+            <p class="small mt-3">Cài, gỡ, bật tắt plugin trong danh mục hồ sơ và nạp lại cho lượt mới. Theo dõi hook Claude (có công tắc hồ sơ) và danh sách hook Codex theo nguồn thực.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-03-quan-ly-hook.png" alt="Quản lý hooks của hồ sơ Claude hiển thị PreToolUse và SessionStart." width="700" height="560" loading="lazy">
+              </div>
+            </figure>
+          </div>
+
+          <div class="card">
+            <h3 class="h4">Soát mã chỉ đọc</h3>
+            <p class="small mt-3">Chạy một lượt soát độc lập theo thay đổi hiện tại, nhánh, commit hoặc yêu cầu riêng. Luôn ở chế độ chỉ đọc, không sửa tệp và không tự gửi tin sang phiên khác.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-06-soat-ma.png" alt="Hộp thoại Soát mã trong phiên cho phép chọn phạm vi và bấm Bắt đầu soát." width="560" height="285" loading="lazy">
+              </div>
+            </figure>
+          </div>
+
+          <div class="card">
+            <h3 class="h4">Bản làm việc Git riêng</h3>
+            <p class="small mt-3">Tạo worktree và nhánh riêng ngay khi mở phiên mới trong dự án Git, giữ nguyên các tệp đang sửa dở ở thư mục gốc để chạy song song không đụng nhau.</p>
+            <figure class="shot mt-4">
+              <div class="shot-frame">
+                <img src="/assets/img/crew-09-worktree.png" alt="Tuỳ chọn Tạo bản làm việc Git riêng (worktree) với tên nhánh." width="400" height="190" loading="lazy">
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Cài đặt & Gói thiết lập -->
+    <section class="section band" id="goi-thiet-lap" aria-labelledby="setup-h">
+      <div class="container split">
+        <div>
+          <p class="label">11 · Cài đặt &amp; Gói thiết lập</p>
+          <h2 id="setup-h">Cài là dùng ngay, đồng bộ máy mới gọn gàng</h2>
+          <p class="mt-4">Từ bản <span data-site-version>0.8.0</span>, Crew đóng gói sẵn bộ máy Claude Code và Codex bên trong ứng dụng để máy Mac mới chạy được ngay mà không cần cài môi trường thủ công.</p>
+          <p class="mt-4"><a class="link-arrow" href="/huong-dan/goi-thiet-lap/">Xem hướng dẫn Gói thiết lập <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+
+        <ul class="leaves">
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            <div>
+              <strong>Màn Bộ máy AI &amp; Thiết lập máy</strong>
+              <span>Kiểm tra nguồn bộ máy (gói trong Crew, bản cập nhật hoặc đường dẫn tự chọn), có nút <strong>Tải Gemini</strong> chính thức và 3 bước khởi tạo nhanh cho máy mới.</span>
+            </div>
+          </li>
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <div>
+              <strong>Gói thiết lập <code>.crewpack</code></strong>
+              <span>Xuất skill, quy tắc, chỉ dẫn, danh sách plugin và cấu hình MCP từ máy cũ sang máy mới. Luôn loại bỏ đăng nhập, mật khẩu, lịch sử hội thoại và tự lọc các chuỗi bí mật.</span>
+            </div>
+          </li>
+          <li>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7"/><path d="M4 4v4.7h4.7"/></svg>
+            <div>
+              <strong>Nhập có sao lưu &amp; hoàn tác</strong>
+              <span>Chọn cách xử lý từng tệp trùng (Giữ / Thay / Giữ cả hai), tự sao lưu bản cũ trên máy nhận trước khi ghi và cho phép hoàn tác ngay.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. Quyền riêng tư & Sắp có -->
+    <section class="section" id="rieng-tu-sap-co" aria-labelledby="privacy-soon-h">
+      <div class="container">
+        <div class="section-head">
+          <p class="label">12 · Quyền riêng tư &amp; Lộ trình</p>
+          <h2 id="privacy-soon-h">Minh bạch về dữ liệu và những tính năng sắp có</h2>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card card-lg">
+            <p class="label">Quyền riêng tư</p>
+            <h3 class="h3">Không máy chủ Crew, không theo dõi</h3>
+            <p class="mt-3">Toàn bộ phiên, mốc tệp và cài đặt lưu cục bộ trên máy Mac. Crew không thu thập dữ liệu sử dụng và không yêu cầu tạo tài khoản Crew. Khi bạn gửi tin, nội dung đi thẳng tới hãng AI bạn đã đăng nhập.</p>
+            <p class="mt-4"><a class="link-arrow" href="/rieng-tu/">Xem chi tiết Riêng tư &amp; Bảo mật <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          </div>
+
+          <div class="card card-lg" id="sap-co">
+            <p class="label">Đang hoàn thiện <span class="pill pill-soon">Sắp có</span></p>
+            <h3 class="h3">Những tính năng chuẩn bị ra mắt</h3>
+            <ul class="feature-points">
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Nhóm nhiều máy (TeamServer):</strong> sắp có — chia sẻ hội thoại vào không gian nhóm nội bộ giữa nhiều máy trong tổ chức.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><strong>Lịch &amp; hẹn giờ chạy tác vụ:</strong> sắp có — tự động chạy phiên theo lịch định kỳ.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section band closing" aria-labelledby="closing-feat-h">
+      <div class="container">
+        <h2 id="closing-feat-h">Sẵn sàng thử Crew trên máy Mac của bạn?</h2>
+        <div class="btn-row mt-6">
+          <a class="btn btn-primary btn-lg" href="https://github.com/hoangson-74/crew/releases/download/v0.8.0/Crew-0.8.0.zip" data-site-dl download>
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Tải Crew cho Mac (<span data-site-version>0.8.0</span>)
+          </a>
+          <a class="btn btn-secondary btn-lg" href="/huong-dan/bat-dau/">Đọc hướng dẫn bắt đầu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

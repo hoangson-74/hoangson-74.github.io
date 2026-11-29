@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khắc phục sự cố · Hướng dẫn Crew</title>
+  <meta name="description" content="Cách xử lý nhanh các sự cố thường gặp trên Crew: macOS chặn mở app, hết hạn đăng nhập, chạm hạn mức, chưa thấy Gemini, OAuth hoặc khôi phục tệp bị gián đoạn.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crew by Hoàng Sơn">
+  <meta property="og:title" content="Khắc phục sự cố · Hướng dẫn Crew">
+  <meta property="og:description" content="Giải quyết nhanh những tình huống hay gặp nhất khi sử dụng Crew trên macOS.">
+  <meta property="og:image" content="/assets/img/crew-phien.png">
+  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Trang chủ Crew">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+        <span class="brand-text">
+          <span class="brand-word">Crew</span>
+          <span class="brand-by">by Hoàng Sơn</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Điều hướng chính">
+        <a href="/tinh-nang/">Tính năng</a>
+        <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+        <a href="/tai-ve/">Tải về</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/nhat-ky/">Nhật ký</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/tai-ve/">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span class="header-dl-label">Tải Crew</span>
+        </a>
+        <details class="menu" data-menu>
+          <summary aria-label="Mở menu">
+            <span class="menu-open"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="menu-close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          </summary>
+          <div class="menu-panel">
+            <nav aria-label="Điều hướng di động">
+              <a href="/tinh-nang/">Tính năng</a>
+              <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
+              <a href="/tai-ve/">Tải về</a>
+              <a href="/faq/">FAQ</a>
+              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Mục lục hướng dẫn">
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+        </ul>
+        <p class="label docs-nav-group">Khởi đầu</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+          <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+        </ul>
+        <p class="label docs-nav-group">Làm việc hằng ngày</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+          <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+          <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+          <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+          <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+          <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+          <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+        </ul>
+        <p class="label docs-nav-group">Cài đặt &amp; Hỗ trợ</p>
+        <ul class="docs-nav-list">
+          <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+          <li><a href="/huong-dan/khac-phuc/" aria-current="page"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+        </ul>
+      </aside>
+
+      <details class="docs-nav-mobile">
+        <summary>
+          <span>Mục lục hướng dẫn (11 · Khắc phục sự cố)</span>
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Mục lục hướng dẫn (di động)">
+          <ul class="docs-nav-list">
+            <li><a href="/huong-dan/">Tổng quan hướng dẫn</a></li>
+            <li><a href="/huong-dan/bat-dau/"><span class="docs-nav-n">01</span>Bắt đầu</a></li>
+            <li><a href="/huong-dan/tai-khoan/"><span class="docs-nav-n">02</span>Tài khoản &amp; danh tính</a></li>
+            <li><a href="/huong-dan/phien/"><span class="docs-nav-n">03</span>Phiên làm việc</a></li>
+            <li><a href="/huong-dan/ban-giao/"><span class="docs-nav-n">04</span>Bàn giao</a></li>
+            <li><a href="/huong-dan/nhieu-agent/"><span class="docs-nav-n">05</span>Nhiều agent</a></li>
+            <li><a href="/huong-dan/o-soan/"><span class="docs-nav-n">06</span>Ô soạn &amp; ngữ cảnh</a></li>
+            <li><a href="/huong-dan/ket-noi/"><span class="docs-nav-n">07</span>Kết nối &amp; MCP</a></li>
+            <li><a href="/huong-dan/lich-su/"><span class="docs-nav-n">08</span>Lịch sử &amp; tua lại</a></li>
+            <li><a href="/huong-dan/quyen/"><span class="docs-nav-n">09</span>Quyền &amp; thẻ xin phép</a></li>
+            <li><a href="/huong-dan/goi-thiet-lap/"><span class="docs-nav-n">10</span>Gói thiết lập</a></li>
+            <li><a href="/huong-dan/khac-phuc/" aria-current="page"><span class="docs-nav-n">11</span>Khắc phục sự cố</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="docs-main">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="/huong-dan/">Hướng dẫn</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Khắc phục sự cố</span>
+        </nav>
+
+        <header class="docs-head">
+          <p class="label">11 · Cài đặt &amp; Hỗ trợ</p>
+          <h1>Khắc phục sự cố thường gặp</h1>
+          <p class="lede">Cách xử lý nhanh khi gặp thông báo hệ thống, lỗi đăng nhập, kết nối MCP hoặc khôi phục tệp bị gián đoạn.</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="macos-chan-mo">macOS báo không thể xác minh Crew</h2>
+          <p>Đây là cảnh báo Gatekeeper bình thường với bản dùng thử chưa công chứng Apple. Đóng hộp thoại, mở <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</strong>, kéo xuống dưới và chọn <strong>Vẫn mở</strong> cho Crew. Xem thêm tại <a href="/huong-dan/bat-dau/#mo-lan-dau">Bắt đầu</a>.</p>
+
+          <h2 id="het-han-dang-nhap">Tài khoản báo hết hạn đăng nhập hoặc chạm hạn mức</h2>
+          <ul>
+            <li><strong>Chạm hạn mức 5 giờ hoặc tuần:</strong> không cần đóng phiên. Bấm <strong>Bàn giao</strong> ở cột phải để chuyển sang tài khoản thứ hai cùng hãng hoặc sang hãng khác (Codex/Gemini) và làm tiếp.</li>
+            <li><strong>Hết hạn phiên đăng nhập:</strong> vào <strong>Cài đặt → Tài khoản</strong>, chọn tài khoản đó và đăng nhập lại đúng hồ sơ; sau đó quay lại phiên để tiếp tục.</li>
+            <li><strong>Cảnh báo trùng hồ sơ:</strong> nếu hai tài khoản cùng trỏ về một thư mục hồ sơ, đổi tài khoản thứ hai sang chế độ <em>Tài khoản phụ cùng chủ</em> hoặc <em>Hồ sơ riêng</em>.</li>
+          </ul>
+
+          <h2 id="bo-may-va-gemini">Không thấy Gemini hoặc muốn đổi bộ máy AI</h2>
+          <ul>
+            <li><strong>Gemini chưa có trên máy:</strong> mở <strong>Cài đặt → Bộ máy AI</strong> và bấm <strong>Tải Gemini</strong> để cài ứng dụng Gemini chính thức của Google; sau khi cài xong và đăng nhập Google trong Gemini.app, quay lại Crew để nhận hồ sơ.</li>
+            <li><strong>Muốn cập nhật hoặc quay lại bộ máy gói sẵn:</strong> trong <strong>Cài đặt → Bộ máy AI</strong>, bạn có thể xem phiên bản Claude Code / Codex đang dùng, cập nhật bản mới hoặc bấm quay lại bản gói sẵn trong Crew nếu bản mới gặp lỗi.</li>
+          </ul>
+
+          <h2 id="mcp-va-oauth">Kết nối MCP báo lỗi hoặc OAuth không tự quay về</h2>
+          <ul>
+            <li>Nếu quá trình xác thực OAuth mở trình duyệt nhưng không tự đóng, sao chép địa chỉ quay về từ thanh địa chỉ trình duyệt và dán vào ô <strong>URL quay về</strong> trong hộp thoại Kết nối của Crew.</li>
+            <li>Nếu bị treo ở bước chờ trình duyệt, bấm <strong>Hủy đăng nhập</strong> (không ảnh hưởng phiên chat đang mở) rồi thử lại.</li>
+            <li>Sau khi thêm connector mới trên trang web của hãng, bấm biểu tượng làm mới trong màn <strong>Kết nối</strong> để Crew đọc lại danh sách công cụ.</li>
+          </ul>
+
+          <h2 id="khoi-phuc-bi-ngat">Cảnh báo tệp xung đột hoặc khôi phục bị gián đoạn</h2>
+          <ul>
+            <li><strong>Có tệp đã sửa thêm ngoài lượt:</strong> Crew dừng lại trước khi ghi đè để tránh mất phần bạn tự chỉnh. Bạn có thể chọn chỉ tua hội thoại (bỏ dấu chọn <em>Khôi phục các tệp ở trên</em>), hoặc tự sao lưu tệp đó trước rồi thử lại.</li>
+            <li><strong>Khôi phục chưa hoàn tất sau khi app đóng đột ngột:</strong> khi mở lại, thanh khôi phục sẽ hiện lên. Chọn <strong>Tiếp tục khôi phục</strong> để hoàn tất kế hoạch đang dở, hoặc <strong>Giữ tệp hiện tại…</strong> nếu bạn muốn giữ nguyên các tệp hiện có trên đĩa.</li>
+          </ul>
+
+          <h2 id="phien-bi-treo">Phiên đang chạy lâu hoặc muốn mở CLI gốc</h2>
+          <p>Nếu một lượt chạy quá lâu, bấm nút <strong>Dừng</strong> để ngắt ngay tiến trình và thu hồi thẻ xin phép của lượt đó. Khi cần kiểm tra sâu hơn trực tiếp trên công cụ của hãng, mở <strong>Kết nối → App gốc</strong> để chạy cửa sổ terminal tương tác của đúng hồ sơ.</p>
+        </div>
+
+        <footer class="docs-foot">
+          <nav class="pager" aria-label="Điều hướng trang hướng dẫn">
+            <a class="pager-link" href="/huong-dan/goi-thiet-lap/">
+              <span class="label">Trước đó</span>
+              <span>10 · Gói thiết lập (.crewpack)</span>
+            </a>
+            <a class="pager-link pager-next" href="/faq/">
+              <span class="label">Xem thêm</span>
+              <span>Câu hỏi thường gặp (FAQ)</span>
+            </a>
+          </nav>
+        </footer>
+      </article>
+
+      <aside class="docs-toc" aria-label="Trên trang này">
+        <p class="label">Trên trang này</p>
+        <ul class="docs-toc-list">
+          <li><a href="#macos-chan-mo">macOS báo chưa xác minh</a></li>
+          <li><a href="#het-han-dang-nhap">Hết hạn đăng nhập / hạn mức</a></li>
+          <li><a href="#bo-may-va-gemini">Bộ máy AI &amp; Gemini</a></li>
+          <li><a href="#mcp-va-oauth">MCP &amp; OAuth</a></li>
+          <li><a href="#khoi-phuc-bi-ngat">Xung đột &amp; khôi phục bị ngắt</a></li>
+          <li><a href="#phien-bi-treo">Phiên chạy lâu &amp; CLI gốc</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/" aria-label="Trang chủ Crew">
+            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+            <span class="brand-text">
+              <span class="brand-word">Crew</span>
+              <span class="brand-by">by Hoàng Sơn</span>
+            </span>
+          </a>
+          <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Chân trang">
+          <div class="footer-col">
+            <p class="label">Sản phẩm</p>
+            <ul>
+              <li><a href="/tinh-nang/">Tính năng</a></li>
+              <li><a href="/tai-ve/">Tải về</a></li>
+              <li><a href="/nhat-ky/">Nhật ký phiên bản</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hướng dẫn</p>
+            <ul>
+              <li><a href="/huong-dan/">Tổng quan</a></li>
+              <li><a href="/huong-dan/bat-dau/">Bắt đầu nhanh</a></li>
+              <li><a href="/huong-dan/ban-giao/">Bàn giao xuyên hãng</a></li>
+              <li><a href="/huong-dan/goi-thiet-lap/">Gói thiết lập</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Hỗ trợ &amp; Bảo mật</p>
+            <ul>
+              <li><a href="/faq/">Câu hỏi thường gặp</a></li>
+              <li><a href="/huong-dan/khac-phuc/">Khắc phục sự cố</a></li>
+              <li><a href="/rieng-tu/">Quyền riêng tư &amp; Bảo mật</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="label">Liên hệ</p>
+            <ul>
+              <!-- Claude điền sau -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 Crew by Hoàng Sơn</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
