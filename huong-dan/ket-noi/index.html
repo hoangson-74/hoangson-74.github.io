@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kết nối, MCP &amp; plugin · Hướng dẫn Crew</title>
-  <meta name="description" content="Hướng dẫn quản lý kết nối MCP, tìm dịch vụ mới, đăng nhập OAuth và cài đặt plugin, hook trong Crew cho cả Claude Code và Codex.">
+  <title>Kết nối, MCP &amp; plugin · Hướng dẫn CREW</title>
+  <meta name="description" content="Hướng dẫn quản lý kết nối MCP, tìm dịch vụ mới, đăng nhập OAuth và cài đặt plugin, hook trong CREW cho cả Claude Code và Codex.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crew by UMIBIO Co., Ltd.">
-  <meta property="og:title" content="Kết nối, MCP &amp; plugin · Hướng dẫn Crew">
-  <meta property="og:description" content="Thêm máy chủ MCP, đăng nhập OAuth và quản lý plugin/hook trực tiếp theo từng phiên trong Crew.">
-  <meta property="og:image" content="/assets/img/crew-phien.png">
-  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <meta property="og:site_name" content="CREW by Hoàng Sơn">
+  <meta property="og:title" content="Kết nối, MCP &amp; plugin · Hướng dẫn CREW">
+  <meta property="og:description" content="Thêm máy chủ MCP, đăng nhập OAuth và quản lý plugin/hook trực tiếp theo từng phiên trong CREW.">
+  <meta property="og:image" content="/assets/img/app-icon.png">
+  <link rel="icon" sizes="16x16" href="/assets/img/favicon-16.png" type="image/png">
+  <link rel="icon" sizes="32x32" href="/assets/img/favicon-32.png" type="image/png">
+  <link rel="icon" sizes="48x48" href="/assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -19,24 +21,24 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Trang chủ Crew">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+      <a class="brand" href="/" aria-label="Trang chủ CREW">
+        <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
         <span class="brand-text">
-          <span class="brand-word">Crew</span>
-          <span class="brand-by">by UMIBIO Co., Ltd.</span>
+          <span class="brand-word">CREW</span>
+          <span class="brand-by">by Hoàng Sơn</span>
         </span>
       </a>
       <nav class="nav-main" aria-label="Điều hướng chính">
         <a href="/tinh-nang/">Tính năng</a>
         <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
         <a href="/tai-ve/">Tải về</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/nhat-ky/">Nhật ký</a>
+        <a href="/faq/">Câu hỏi</a>
+        <a href="/nhat-ky/">Có gì mới</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="/tai-ve/">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span class="header-dl-label">Tải Crew</span>
+          <span class="header-dl-label">Tải CREW</span>
         </a>
         <details class="menu" data-menu>
           <summary aria-label="Mở menu">
@@ -48,8 +50,8 @@
               <a href="/tinh-nang/">Tính năng</a>
               <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
               <a href="/tai-ve/">Tải về</a>
-              <a href="/faq/">FAQ</a>
-              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/faq/">Câu hỏi</a>
+              <a href="/nhat-ky/">Có gì mới</a>
               <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
             </nav>
           </div>
@@ -128,7 +130,7 @@
           <ul>
             <li>Nhìn rõ trạng thái thực tế của từng dịch vụ (<em>Đã kết nối</em>, <em>Cần đăng nhập</em>, <em>Đã tắt</em>) và số công cụ đang sẵn sàng.</li>
             <li>Phân biệt minh bạch phạm vi: cá nhân, dùng chung của dự án, connector cloud trên <code>claude.ai</code> hay do tổ chức quản lý.</li>
-            <li>Bật hoặc tắt từng máy chủ trực tiếp; các dịch vụ do tổ chức khoá hoặc đường dây nội bộ Crew được bảo vệ khỏi sửa nhầm.</li>
+            <li>Bật hoặc tắt từng máy chủ trực tiếp; các dịch vụ do tổ chức khoá hoặc đường dây nội bộ CREW được bảo vệ khỏi sửa nhầm.</li>
           </ul>
 
           <figure class="shot">
@@ -142,16 +144,16 @@
           <p>Chuyển sang thẻ <strong>Tìm dịch vụ mới</strong> để chọn từ danh mục dịch vụ có sẵn, hoặc dùng các nút ở chân hộp thoại:</p>
           <ul>
             <li><strong>Tự nhập URL hoặc chương trình…</strong> để thêm máy chủ MCP qua HTTP hoặc chương trình cục bộ (stdio) trên Mac.</li>
-            <li><strong>Thêm trên claude.ai…</strong> để gắn connector cloud vào tài khoản Claude của bạn; khi quay lại Crew, danh sách công cụ tự được đọc lại.</li>
+            <li><strong>Thêm trên claude.ai…</strong> để gắn connector cloud vào tài khoản Claude của bạn; khi quay lại CREW, danh sách công cụ tự được đọc lại.</li>
             <li><strong>App gốc:</strong> mở nhanh cửa sổ CLI tương tác hoặc ứng dụng hãng khi cần thao tác đặc thù.</li>
           </ul>
 
           <h2 id="oauth">Đăng nhập OAuth an toàn</h2>
-          <p>Với dịch vụ yêu cầu xác thực OAuth, bấm <strong>Đăng nhập…</strong> trên dòng dịch vụ. Crew mở trang xác thực của hãng trên trình duyệt trong một tiến trình tách biệt:</p>
+          <p>Với dịch vụ yêu cầu xác thực OAuth, bấm <strong>Đăng nhập…</strong> trên dòng dịch vụ. CREW mở trang xác thực của hãng trên trình duyệt trong một tiến trình tách biệt:</p>
           <ul>
             <li>Bạn có thể bấm <strong>Hủy đăng nhập</strong> bất cứ lúc nào mà không làm dừng cuộc trò chuyện đang chạy.</li>
             <li>Nếu CLI yêu cầu dán lại URL quay về từ trình duyệt, dán trực tiếp vào ô xác nhận; dữ liệu xác thực chỉ đi qua tiến trình xác thực, không lưu vào tin nhắn hay tệp trạng thái.</li>
-            <li>Sau khi đăng nhập thành công, Crew tự kiểm tra lại trạng thái và danh sách công cụ của dịch vụ đó.</li>
+            <li>Sau khi đăng nhập thành công, CREW tự kiểm tra lại trạng thái và danh sách công cụ của dịch vụ đó.</li>
           </ul>
 
           <figure class="shot">
@@ -207,11 +209,11 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="/" aria-label="Trang chủ Crew">
-            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+          <a class="brand" href="/" aria-label="Trang chủ CREW">
+            <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
             <span class="brand-text">
-              <span class="brand-word">Crew</span>
-              <span class="brand-by">by UMIBIO Co., Ltd.</span>
+              <span class="brand-word">CREW</span>
+              <span class="brand-by">by Hoàng Sơn</span>
             </span>
           </a>
           <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
@@ -251,8 +253,8 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
-        <p class="footer-legal">© 2026 Crew by UMIBIO Co., Ltd.</p>
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. CREW là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 CREW by Hoàng Sơn</p>
       </div>
     </div>
   </footer>

@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nhiều agent cộng tác · Hướng dẫn Crew</title>
-  <meta name="description" content="Hướng dẫn điều phối nhiều agent trên Crew: mở phiên con, nhắn tin giữa các phiên, huấn luyện nhiệm vụ và chạy soát mã chỉ đọc.">
+  <title>Nhiều agent cộng tác · Hướng dẫn CREW</title>
+  <meta name="description" content="Hướng dẫn điều phối nhiều agent trên CREW: mở phiên con, nhắn tin giữa các phiên, huấn luyện nhiệm vụ và chạy soát mã chỉ đọc.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crew by UMIBIO Co., Ltd.">
-  <meta property="og:title" content="Nhiều agent cộng tác · Hướng dẫn Crew">
-  <meta property="og:description" content="Phiên con, nhắn tin giữa các phiên, gói nhập việc và hoạt động của hãng trên Crew.">
-  <meta property="og:image" content="/assets/img/crew-phien.png">
-  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <meta property="og:site_name" content="CREW by Hoàng Sơn">
+  <meta property="og:title" content="Nhiều agent cộng tác · Hướng dẫn CREW">
+  <meta property="og:description" content="Phiên con, nhắn tin giữa các phiên, gói nhập việc và hoạt động của hãng trên CREW.">
+  <meta property="og:image" content="/assets/img/app-icon.png">
+  <link rel="icon" sizes="16x16" href="/assets/img/favicon-16.png" type="image/png">
+  <link rel="icon" sizes="32x32" href="/assets/img/favicon-32.png" type="image/png">
+  <link rel="icon" sizes="48x48" href="/assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -19,24 +21,24 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Trang chủ Crew">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+      <a class="brand" href="/" aria-label="Trang chủ CREW">
+        <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
         <span class="brand-text">
-          <span class="brand-word">Crew</span>
-          <span class="brand-by">by UMIBIO Co., Ltd.</span>
+          <span class="brand-word">CREW</span>
+          <span class="brand-by">by Hoàng Sơn</span>
         </span>
       </a>
       <nav class="nav-main" aria-label="Điều hướng chính">
         <a href="/tinh-nang/">Tính năng</a>
         <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
         <a href="/tai-ve/">Tải về</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/nhat-ky/">Nhật ký</a>
+        <a href="/faq/">Câu hỏi</a>
+        <a href="/nhat-ky/">Có gì mới</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="/tai-ve/">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span class="header-dl-label">Tải Crew</span>
+          <span class="header-dl-label">Tải CREW</span>
         </a>
         <details class="menu" data-menu>
           <summary aria-label="Mở menu">
@@ -48,8 +50,8 @@
               <a href="/tinh-nang/">Tính năng</a>
               <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
               <a href="/tai-ve/">Tải về</a>
-              <a href="/faq/">FAQ</a>
-              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/faq/">Câu hỏi</a>
+              <a href="/nhat-ky/">Có gì mới</a>
               <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
             </nav>
           </div>
@@ -126,7 +128,7 @@
           <h2 id="phien-con">Mở phiên con và nhận báo cáo</h2>
           <p>Bạn không cần một đầu não API riêng biệt: chính phiên đang làm việc (ví dụ chạy Claude) có thể đóng vai trò điều phối và đề xuất mở một <strong>phiên con</strong> chạy bằng tài khoản khác (ví dụ Codex hoặc Gemini).</p>
           <ol>
-            <li>Khi phiên chính đề xuất mở phiên con, Crew hiện một <strong>thẻ duyệt</strong> ghi rõ tài khoản nhận, thư mục, mức quyền và nhiệm vụ được giao.</li>
+            <li>Khi phiên chính đề xuất mở phiên con, CREW hiện một <strong>thẻ duyệt</strong> ghi rõ tài khoản nhận, thư mục, mức quyền và nhiệm vụ được giao.</li>
             <li>Chỉ khi bạn bấm duyệt, phiên con mới được khởi tạo và nằm ngay bên dưới phiên mẹ trong cây dự án.</li>
             <li>Bạn có thể bấm trực tiếp vào phiên con để xem nó đang chạy gì, chen ngang hoặc dừng bất cứ lúc nào.</li>
             <li>Khi hoàn thành, phiên con gửi báo cáo kết quả trở lại phiên mẹ.</li>
@@ -142,8 +144,8 @@
             <li>Bạn có thể <strong>thu hồi quyền gửi tin và quyền đề xuất mở phiên con</strong> ngay dưới ô soạn bất cứ lúc nào.</li>
           </ul>
 
-          <h2 id="hoat-dong-goc">Phân biệt phiên con Crew và agent con gốc</h2>
-          <p>Bên cạnh phiên con của Crew (là một phiên độc lập trên thanh bên, chạy bằng tài khoản bạn chọn), Claude Code và Codex cũng có cơ chế tự tạo agent con nội bộ trong một lượt. Crew hiển thị các tác vụ đó trong mục <strong>Hoạt động của hãng</strong> ở cột phải — tách bạch khỏi cây phiên chính và không cộng lẫn lỗi hay tạo báo cáo giả.</p>
+          <h2 id="hoat-dong-goc">Phân biệt phiên con CREW và agent con gốc</h2>
+          <p>Bên cạnh phiên con của CREW (là một phiên độc lập trên thanh bên, chạy bằng tài khoản bạn chọn), Claude Code và Codex cũng có cơ chế tự tạo agent con nội bộ trong một lượt. CREW hiển thị các tác vụ đó trong mục <strong>Hoạt động của hãng</strong> ở cột phải — tách bạch khỏi cây phiên chính và không cộng lẫn lỗi hay tạo báo cáo giả.</p>
 
           <figure class="shot">
             <div class="shot-frame">
@@ -205,11 +207,11 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="/" aria-label="Trang chủ Crew">
-            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+          <a class="brand" href="/" aria-label="Trang chủ CREW">
+            <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
             <span class="brand-text">
-              <span class="brand-word">Crew</span>
-              <span class="brand-by">by UMIBIO Co., Ltd.</span>
+              <span class="brand-word">CREW</span>
+              <span class="brand-by">by Hoàng Sơn</span>
             </span>
           </a>
           <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
@@ -249,8 +251,8 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
-        <p class="footer-legal">© 2026 Crew by UMIBIO Co., Ltd.</p>
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. CREW là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 CREW by Hoàng Sơn</p>
       </div>
     </div>
   </footer>

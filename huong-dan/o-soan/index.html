@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ô soạn &amp; ngữ cảnh · Hướng dẫn Crew</title>
-  <meta name="description" content="Hướng dẫn dùng ô soạn trong Crew: lệnh /, kỹ năng (skill), đính kèm ảnh và tệp, tìm tệp @ tiếng Việt, thư mục bổ sung, kế hoạch và nén hội thoại.">
+  <title>Ô soạn &amp; ngữ cảnh · Hướng dẫn CREW</title>
+  <meta name="description" content="Hướng dẫn dùng ô soạn trong CREW: lệnh /, kỹ năng (skill), đính kèm ảnh và tệp, tìm tệp @ tiếng Việt, thư mục bổ sung, kế hoạch và nén hội thoại.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crew by UMIBIO Co., Ltd.">
-  <meta property="og:title" content="Ô soạn &amp; ngữ cảnh · Hướng dẫn Crew">
-  <meta property="og:description" content="Khai thác trọn vẹn ô soạn, bảng lệnh /, kỹ năng, ảnh đính kèm, kế hoạch và đồng hồ ngữ cảnh trên Crew.">
-  <meta property="og:image" content="/assets/img/crew-phien.png">
-  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <meta property="og:site_name" content="CREW by Hoàng Sơn">
+  <meta property="og:title" content="Ô soạn &amp; ngữ cảnh · Hướng dẫn CREW">
+  <meta property="og:description" content="Khai thác trọn vẹn ô soạn, bảng lệnh /, kỹ năng, ảnh đính kèm, kế hoạch và đồng hồ ngữ cảnh trên CREW.">
+  <meta property="og:image" content="/assets/img/app-icon.png">
+  <link rel="icon" sizes="16x16" href="/assets/img/favicon-16.png" type="image/png">
+  <link rel="icon" sizes="32x32" href="/assets/img/favicon-32.png" type="image/png">
+  <link rel="icon" sizes="48x48" href="/assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -19,24 +21,24 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Trang chủ Crew">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+      <a class="brand" href="/" aria-label="Trang chủ CREW">
+        <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
         <span class="brand-text">
-          <span class="brand-word">Crew</span>
-          <span class="brand-by">by UMIBIO Co., Ltd.</span>
+          <span class="brand-word">CREW</span>
+          <span class="brand-by">by Hoàng Sơn</span>
         </span>
       </a>
       <nav class="nav-main" aria-label="Điều hướng chính">
         <a href="/tinh-nang/">Tính năng</a>
         <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
         <a href="/tai-ve/">Tải về</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/nhat-ky/">Nhật ký</a>
+        <a href="/faq/">Câu hỏi</a>
+        <a href="/nhat-ky/">Có gì mới</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="/tai-ve/">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span class="header-dl-label">Tải Crew</span>
+          <span class="header-dl-label">Tải CREW</span>
         </a>
         <details class="menu" data-menu>
           <summary aria-label="Mở menu">
@@ -48,8 +50,8 @@
               <a href="/tinh-nang/">Tính năng</a>
               <a href="/huong-dan/" aria-current="true">Hướng dẫn</a>
               <a href="/tai-ve/">Tải về</a>
-              <a href="/faq/">FAQ</a>
-              <a href="/nhat-ky/">Nhật ký</a>
+              <a href="/faq/">Câu hỏi</a>
+              <a href="/nhat-ky/">Có gì mới</a>
               <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
             </nav>
           </div>
@@ -124,9 +126,9 @@
 
         <div class="prose">
           <h2 id="lenh-va-skill">Bảng lệnh <code>/</code> và kỹ năng (skill)</h2>
-          <p>Gõ <code>/</code> trong ô soạn hoặc bấm biểu tượng <code>+</code> bên trái ô nhập để mở bảng lệnh. Crew phân tuyến thông minh hai nhóm lệnh:</p>
+          <p>Gõ <code>/</code> trong ô soạn hoặc bấm biểu tượng <code>+</code> bên trái ô nhập để mở bảng lệnh. CREW phân tuyến thông minh hai nhóm lệnh:</p>
           <ul>
-            <li><strong>Lệnh điều khiển của Crew:</strong> <code>/model</code>, <code>/effort</code>, <code>/context</code>, <code>/status</code>, <code>/usage</code>, <code>/compact</code>, <code>/clear</code>, <code>/new</code>, <code>/mcp</code>, <code>/skills</code>, <code>/plugins</code>, <code>/hooks</code>, <code>/native-options</code>, <code>/agents</code>, <code>/fork</code>, <code>/rewind</code>, <code>/review</code>. Các lệnh mở màn hình thao tác được Crew xử lý ngay, không tiêu tốn lượt model.</li>
+            <li><strong>Lệnh điều khiển của CREW:</strong> <code>/model</code>, <code>/effort</code>, <code>/context</code>, <code>/status</code>, <code>/usage</code>, <code>/compact</code>, <code>/clear</code>, <code>/new</code>, <code>/mcp</code>, <code>/skills</code>, <code>/plugins</code>, <code>/hooks</code>, <code>/native-options</code>, <code>/agents</code>, <code>/fork</code>, <code>/rewind</code>, <code>/review</code>. Các lệnh mở màn hình thao tác được CREW xử lý ngay, không tiêu tốn lượt model.</li>
             <li><strong>Kỹ năng và lệnh gốc của hãng:</strong> đọc tự động theo đúng hồ sơ và thư mục dự án hiện tại. Khi có hai kỹ năng trùng tên ở hai vị trí khác nhau, bạn nhìn thấy đường dẫn cụ thể để chọn đúng kỹ năng cần chạy.</li>
           </ul>
 
@@ -134,7 +136,7 @@
             <div class="shot-frame shot-dialog">
               <img src="/assets/img/crew-0.7.4-02-lenh-va-ky-nang.png" alt="Bảng lệnh trong phiên hiển thị các lệnh bắt đầu bằng dấu gạch chéo." width="590" height="460" loading="lazy">
             </div>
-            <figcaption class="cap">Bảng lệnh gộp cả lệnh nhanh của Crew lẫn danh mục kỹ năng theo dự án và hồ sơ.</figcaption>
+            <figcaption class="cap">Bảng lệnh gộp cả lệnh nhanh của CREW lẫn danh mục kỹ năng theo dự án và hồ sơ.</figcaption>
           </figure>
 
           <figure class="shot">
@@ -146,7 +148,7 @@
 
           <h2 id="dinh-kem-va-at">Đính kèm ảnh, tệp và tìm tệp bằng <code>@</code></h2>
           <ul>
-            <li><strong>Ảnh và tệp đính kèm:</strong> kéo thả hoặc chọn ảnh/tệp vào ô soạn. Crew tự tạo bản sao cục bộ an toàn lúc gửi để dù bạn có di chuyển tệp gốc hoặc tin nằm trong hàng chờ, lượt chạy vẫn nhận đúng dữ liệu. Ảnh được gửi bằng định dạng ảnh chuẩn của từng hãng (không chỉ gửi đường dẫn chữ).</li>
+            <li><strong>Ảnh và tệp đính kèm:</strong> kéo thả hoặc chọn ảnh/tệp vào ô soạn. CREW tự tạo bản sao cục bộ an toàn lúc gửi để dù bạn có di chuyển tệp gốc hoặc tin nằm trong hàng chờ, lượt chạy vẫn nhận đúng dữ liệu. Ảnh được gửi bằng định dạng ảnh chuẩn của từng hãng (không chỉ gửi đường dẫn chữ).</li>
             <li><strong>Tìm tệp bằng <code>@</code>:</strong> gõ <code>@</code> ngay tại con trỏ để tìm nhanh tệp trong thư mục dự án — hỗ trợ tìm tên tiếng Việt có dấu lẫn không dấu và giữ nguyên khoảng trắng trong tên tệp.</li>
           </ul>
 
@@ -169,7 +171,7 @@
           <ul>
             <li><strong>Thẻ kế hoạch trực tiếp:</strong> khi Claude hoặc Codex lập danh sách các bước thực hiện, cột bên phải tự cập nhật từng bước đang làm và đã xong.</li>
             <li><strong>Đồng hồ ngữ cảnh:</strong> hiển thị tỷ lệ và số token đang chiếm dụng trong cửa sổ ngữ cảnh của phiên hiện tại, tách biệt hoàn toàn với thống kê hạn mức gói.</li>
-            <li><strong>Thu gọn hội thoại (<code>/compact</code>):</strong> khi hội thoại kéo dài và ngữ cảnh gần đầy, bấm <strong>Thu gọn hội thoại</strong> ở cột phải hoặc gõ <code>/compact</code>. Crew chạy đúng giao thức nén gốc của hãng, chỉ ghi mốc sau khi hãng xác nhận và đọc lại số ngữ cảnh mới.</li>
+            <li><strong>Thu gọn hội thoại (<code>/compact</code>):</strong> khi hội thoại kéo dài và ngữ cảnh gần đầy, bấm <strong>Thu gọn hội thoại</strong> ở cột phải hoặc gõ <code>/compact</code>. CREW chạy đúng giao thức nén gốc của hãng, chỉ ghi mốc sau khi hãng xác nhận và đọc lại số ngữ cảnh mới.</li>
           </ul>
         </div>
 
@@ -203,11 +205,11 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="/" aria-label="Trang chủ Crew">
-            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+          <a class="brand" href="/" aria-label="Trang chủ CREW">
+            <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
             <span class="brand-text">
-              <span class="brand-word">Crew</span>
-              <span class="brand-by">by UMIBIO Co., Ltd.</span>
+              <span class="brand-word">CREW</span>
+              <span class="brand-by">by Hoàng Sơn</span>
             </span>
           </a>
           <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
@@ -247,8 +249,8 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
-        <p class="footer-legal">© 2026 Crew by UMIBIO Co., Ltd.</p>
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. CREW là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 CREW by Hoàng Sơn</p>
       </div>
     </div>
   </footer>

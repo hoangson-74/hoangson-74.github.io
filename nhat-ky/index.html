@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nhật ký phiên bản · Crew by UMIBIO Co., Ltd.</title>
-  <meta name="description" content="Nhật ký các bản phát hành dòng 0.7.x của Crew cho Mac — mới nhất trên cùng.">
+  <title>Nhật ký phiên bản · CREW by Hoàng Sơn</title>
+  <meta name="description" content="Xem những cải tiến của CREW qua từng bản và các thay đổi từ 0.8.7 đến 0.9.0.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crew by UMIBIO Co., Ltd.">
-  <meta property="og:title" content="Nhật ký phiên bản · Crew by UMIBIO Co., Ltd.">
-  <meta property="og:description" content="Theo dõi các cải tiến mới trên từng phiên bản Crew 0.7.x.">
-  <meta property="og:image" content="/assets/img/crew-phien.png">
-  <link rel="icon" href="/assets/img/app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+  <meta property="og:site_name" content="CREW by Hoàng Sơn">
+  <meta property="og:title" content="Nhật ký phiên bản · CREW by Hoàng Sơn">
+  <meta property="og:description" content="Xem các thay đổi từ CREW 0.8.7 đến 0.9.0.">
+  <meta property="og:image" content="/assets/img/app-icon.png">
+  <link rel="icon" sizes="16x16" href="/assets/img/favicon-16.png" type="image/png">
+  <link rel="icon" sizes="32x32" href="/assets/img/favicon-32.png" type="image/png">
+  <link rel="icon" sizes="48x48" href="/assets/img/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -19,24 +21,24 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Trang chủ Crew">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+      <a class="brand" href="/" aria-label="Trang chủ CREW">
+        <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
         <span class="brand-text">
-          <span class="brand-word">Crew</span>
-          <span class="brand-by">by UMIBIO Co., Ltd.</span>
+          <span class="brand-word">CREW</span>
+          <span class="brand-by">by Hoàng Sơn</span>
         </span>
       </a>
       <nav class="nav-main" aria-label="Điều hướng chính">
         <a href="/tinh-nang/">Tính năng</a>
         <a href="/huong-dan/">Hướng dẫn</a>
         <a href="/tai-ve/">Tải về</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/nhat-ky/" aria-current="page">Nhật ký</a>
+        <a href="/faq/">Câu hỏi</a>
+        <a href="/nhat-ky/" aria-current="page">Có gì mới</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="/tai-ve/">
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span class="header-dl-label">Tải Crew</span>
+          <span class="header-dl-label">Tải CREW</span>
         </a>
         <details class="menu" data-menu>
           <summary aria-label="Mở menu">
@@ -48,8 +50,8 @@
               <a href="/tinh-nang/">Tính năng</a>
               <a href="/huong-dan/">Hướng dẫn</a>
               <a href="/tai-ve/">Tải về</a>
-              <a href="/faq/">FAQ</a>
-              <a href="/nhat-ky/" aria-current="page">Nhật ký</a>
+              <a href="/faq/">Câu hỏi</a>
+              <a href="/nhat-ky/" aria-current="page">Có gì mới</a>
               <a href="/rieng-tu/">Riêng tư &amp; Bảo mật</a>
             </nav>
           </div>
@@ -62,11 +64,19 @@
     <header class="page-head">
       <div class="container">
         <p class="label">Nhật ký phiên bản</p>
-        <h1>Có gì mới trong Crew</h1>
+        <h1>Có gì mới trong CREW</h1>
         <p class="lede">Tóm lược các thay đổi chính qua từng mốc 0.7.x, sắp xếp từ bản mới nhất trở xuống.</p>
       </div>
     </header>
 
+    <section class="section-tight container" id="v090">
+      <h2>0.9.0</h2>
+      <p>CREW báo khi tài khoản sắp hết hạn mức. Nếu công việc cần chạy qua đêm, bạn có thể tự đặt luật bàn giao cho phiên đó.</p>
+      <p>Bạn có thể nhập một cây phiên từ Claude Code hoặc Codex. Chọn <strong>Dùng chính phiên đó</strong> để giữ lịch sử liền mạch, hoặc <strong>Nhân bản</strong> để thử trên thư mục làm việc mới.</p>
+      <p>Màn hạn mức gom các tài khoản về một chỗ. Màn bắt đầu mới giúp bạn tìm tài khoản trên máy, chọn thư mục và xem thử một lượt bàn giao.</p>
+      <h2>0.8.8</h2><p>CREW sửa luồng đăng nhập kết nối Codex khi phiên đang chạy. Phiên đã cấp Toàn quyền có thể tự duyệt thao tác cài hoặc kết nối đủ điều kiện.</p>
+      <h2>0.8.7</h2><p>CREW làm gọn ô soạn và đưa Bàn giao vào chỗ dễ thấy hơn. Hội thoại bám theo câu trả lời mới trong lúc AI đang viết.</p>
+    </section>
     <section class="section-tight" aria-label="Danh sách phiên bản">
       <div class="container releases">
         <!-- 0.8.6 -->
@@ -80,7 +90,7 @@
             <ul class="release-list">
               <li>Tình trạng kết nối luôn trả lời trong vài giây, kết nối khởi động chậm ghi “đang khởi động”.</li>
               <li>Thao tác cài bạn đã duyệt luôn hoàn tất, kể cả khi Codex nạp lại kết nối giữa chừng.</li>
-              <li>Kết nối do app ChatGPT/Codex quản lý không bị chép sang Crew; xung đột kết nối có 3 lựa chọn rõ ràng và sao lưu trước khi ghi.</li>
+              <li>Kết nối do app ChatGPT/Codex quản lý không bị chép sang CREW; xung đột kết nối có 3 lựa chọn rõ ràng và sao lưu trước khi ghi.</li>
               <li>Nút “Tin mới nhất / Lên tin trước” không còn đè lên chữ; lúc đang kiểm kết nối hiện “Đang kiểm tra…”.</li>
             </ul>
           </div>
@@ -113,7 +123,7 @@
               <li>Thanh bên gọn: Phiên mới, Tìm kiếm, Chờ bạn; công cụ gom thành hàng nút phía dưới. Phiên con thụt vào rõ ràng.</li>
               <li>Hội thoại trình bày như app Claude: suy nghĩ thu gọn, các bước công cụ gom một dòng, sửa tệp có diff, bảng và mã đẹp.</li>
               <li>Nhân vật pixel của từng hãng ở đầu phiên và khi chuyển hãng; chữ dễ hiểu (Bộ nhớ hội thoại, Thu gọn hội thoại, Chuyển tài khoản).</li>
-              <li>Hạn mức và token gộp một màn; cột phải xếp theo thứ tự quan trọng, chi tiết kỹ thuật cất riêng. Crew by UMIBIO Co., Ltd.</li>
+              <li>Hạn mức và token gộp một màn; cột phải xếp theo thứ tự quan trọng, chi tiết kỹ thuật cất riêng. CREW by Hoàng Sơn</li>
             </ul>
           </div>
         </article>
@@ -126,9 +136,9 @@
           <div class="release-body">
             <p class="release-title">Đăng nhập là đủ kết nối, agent tự cài theo yêu cầu</p>
             <ul class="release-list">
-              <li>MCP thêm ở Claude Code, Codex hay Crew đều có trong tài khoản Crew dùng chung hồ sơ.</li>
+              <li>MCP thêm ở Claude Code, Codex hay CREW đều có trong tài khoản CREW dùng chung hồ sơ.</li>
               <li>Nhờ agent “kết nối TikTok”, “cài skill X”: agent tìm nguồn, hiện thẻ để bạn duyệt, cài xong dùng ngay trong phiên.</li>
-              <li>Bộ chuẩn kết nối/skill cho nhóm: tài khoản thiếu gì Crew báo kèm nút cài; agent biết các màn của Crew để chỉ đúng chỗ.</li>
+              <li>Bộ chuẩn kết nối/skill cho nhóm: tài khoản thiếu gì CREW báo kèm nút cài; agent biết các màn của CREW để chỉ đúng chỗ.</li>
             </ul>
           </div>
         </article>
@@ -163,7 +173,7 @@
               <li><strong>Chờ bạn:</strong> gom mọi phiên đang cần bạn duyệt, trả lời, bàn giao hoặc chưa đọc; thông báo macOS và số trên Dock.</li>
               <li><strong>Ô soạn mạnh hơn:</strong> gõ <code>#</code> để nhắc phiên khác, ↑/↓ gọi lại prompt cũ, đoạn dán dài thu gọn, kéo sắp hàng chờ, thu hồi tin chen ngang, lệnh <code>/model tên</code>.</li>
               <li><strong>Tiết kiệm hạn mức:</strong> cảnh báo khi phiên để lâu phải đọc lại nhiều token, bản ghi mỗi lần nén, bảng hạn mức chung mọi tài khoản, Insights lọc theo tài khoản và hãng.</li>
-              <li><strong>Quản lý dự án và nhóm phiên</strong>, tách phiên con, tự phát hiện phiên tạo ngoài Crew; nhãn rủi ro trên thẻ xin phép; giữ máy thức khi agent đang chạy.</li>
+              <li><strong>Quản lý dự án và nhóm phiên</strong>, tách phiên con, tự phát hiện phiên tạo ngoài CREW; nhãn rủi ro trên thẻ xin phép; giữ máy thức khi agent đang chạy.</li>
             </ul>
           </div>
         </article>
@@ -175,7 +185,7 @@
           </div>
           <div class="release-body">
             <p class="release-title">Cài là dùng ngay &amp; Gói thiết lập chuyển máy</p>
-            <p>Máy Mac mới chỉ cần giải nén Crew là có sẵn bộ máy để làm việc ngay, không cần cài môi trường dòng lệnh thủ công.</p>
+            <p>Máy Mac mới chỉ cần giải nén CREW là có sẵn bộ máy để làm việc ngay, không cần cài môi trường dòng lệnh thủ công.</p>
             <ul class="release-list">
               <li><strong>Gói sẵn Claude Code và Codex trong bộ cài:</strong> quản lý nguồn, phiên bản, cập nhật hoặc quay lại bản gói sẵn trong <em>Cài đặt → Bộ máy AI</em>.</li>
               <li><strong>Nút Tải Gemini chính thức:</strong> tải và kiểm tra chữ ký ứng dụng Gemini trực tiếp từ màn Bộ máy AI và Thiết lập máy.</li>
@@ -222,10 +232,10 @@
             <h2 class="release-version"><a href="#v0-7-6">0.7.6</a></h2>
           </div>
           <div class="release-body">
-            <p class="release-title">Tên hiển thị Crew, nhập phiên gốc, rẽ nhánh &amp; tua lại có khôi phục tệp</p>
+            <p class="release-title">Tên hiển thị CREW, nhập phiên gốc, rẽ nhánh &amp; tua lại có khôi phục tệp</p>
             <ul class="release-list">
-              <li>Chính thức dùng tên hiển thị <strong>Crew</strong> trên giao diện.</li>
-              <li>Thêm <strong>Nhập phiên gốc</strong> ở thanh bên để xem trước và tiếp tục các phiên tạo ngoài Crew (Claude Code và Codex, kể cả phiên đã lưu trữ).</li>
+              <li>Chính thức dùng tên hiển thị <strong>CREW</strong> trên giao diện.</li>
+              <li>Thêm <strong>Nhập phiên gốc</strong> ở thanh bên để xem trước và tiếp tục các phiên tạo ngoài CREW (Claude Code và Codex, kể cả phiên đã lưu trữ).</li>
               <li>Thêm <strong>Lịch sử, rẽ nhánh và tua lại</strong> (<code>/fork</code>, <code>/rewind</code>): đặt tên mốc, rẽ nhánh độc lập, xem trước danh sách tệp sẽ khôi phục, cảnh báo tệp đã sửa thêm và phục hồi an toàn nếu bị gián đoạn.</li>
               <li>Thêm <strong>Xuất toàn bộ hội thoại</strong> đầy đủ ra tệp văn bản, giữ chuẩn tiếng Việt, công cụ và đính kèm.</li>
             </ul>
@@ -314,11 +324,11 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="/" aria-label="Trang chủ Crew">
-            <img class="brand-logo" src="/assets/img/logo.png" alt="" width="28" height="28">
+          <a class="brand" href="/" aria-label="Trang chủ CREW">
+            <img class="brand-logo" src="/assets/img/app-icon.png" alt="" width="28" height="28">
             <span class="brand-text">
-              <span class="brand-word">Crew</span>
-              <span class="brand-by">by UMIBIO Co., Ltd.</span>
+              <span class="brand-word">CREW</span>
+              <span class="brand-by">by Hoàng Sơn</span>
             </span>
           </a>
           <p class="footer-tag">Ứng dụng Mac gốc cho nhiều tài khoản AI làm việc cùng nhau. Dữ liệu nằm trên máy bạn.</p>
@@ -358,8 +368,8 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. Crew là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
-        <p class="footer-legal">© 2026 Crew by UMIBIO Co., Ltd.</p>
+        <p class="footer-tm">Claude và Claude Code là nhãn hiệu của Anthropic. Codex và ChatGPT là nhãn hiệu của OpenAI. Gemini là nhãn hiệu của Google. Grok là nhãn hiệu của xAI. CREW là ứng dụng độc lập, không liên kết hay được tài trợ bởi các hãng trên.</p>
+        <p class="footer-legal">© 2026 CREW by Hoàng Sơn</p>
       </div>
     </div>
   </footer>

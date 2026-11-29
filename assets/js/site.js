@@ -1,4 +1,4 @@
-/* Crew by UMIBIO Co., Ltd. — Minimal progressive enhancement (no cookies, no tracking) */
+/* CREW by Hoàng Sơn — Minimal progressive enhancement (no cookies, no tracking) */
 (function () {
   "use strict";
 
@@ -33,7 +33,7 @@
       document.querySelectorAll("[data-site-filename]").forEach(function (el) {
         if (data.downloadURL) {
           var parts = data.downloadURL.split("/");
-          el.textContent = parts[parts.length - 1] || "Crew.zip";
+          el.textContent = parts[parts.length - 1] || "CREW.zip";
         }
       });
     })
@@ -123,4 +123,10 @@
       }
     });
   }
+  document.querySelectorAll("[data-demo]").forEach(function (video) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.autoplay = true;
+      video.play().catch(function () {});
+    }
+  });
 })();
