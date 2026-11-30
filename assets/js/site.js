@@ -123,10 +123,5 @@
       }
     });
   }
-  document.querySelectorAll("[data-demo]").forEach(function (video) {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.autoplay = true;
-      video.play().catch(function () {});
-    }
-  });
+  // Không tự chạy video: người xem bấm mới chạy.
 })();

@@ -1,9 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>Cập nhật CREW</title>
     <link>https://hoangson-74.github.io/appcast.xml</link>
     <description>Các phiên bản CREW đã phát hành.</description>
     <language>vi</language>
+    <item>
+      <title>CREW 0.9.11</title>
+      <pubDate>Mon, 30 Nov 2026 10:49:38 GMT</pubDate>
+      <sparkle:version>0.9.11</sparkle:version>
+      <sparkle:shortVersionString>0.9.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/hoangson-74/crew/releases/download/v0.9.11/CREW-0.9.11.zip" length="336275543" type="application/octet-stream" sparkle:edSignature="tGtZbT/n0PxMnNHy19S6DQ0zpJb7ju/SeyTPWkuyU3LSI4jhxExyGTbOXJ/eqM9dSZ28fwI/zmY1MS0Nh5zKCw=="></enclosure>
+    </item>
   </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: 5XyomGy+X+iOAmi+XHeoQ0/mZr4qc/7OYVigk79BFOAN+UdExGD3qbQVFq0gvmoEH6HhWrDFWy3EbV7IAfM/Cg==
+length: 1183
+-->
