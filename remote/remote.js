@@ -49,6 +49,7 @@
   function show(message, offline = false) {
     ui.connection.textContent = message;
     ui.connection.classList.toggle('offline', offline);
+    ui.connection.classList.toggle('quiet', online && !offline);
   }
   function toast(message) {
     $('toast').textContent = message;
@@ -64,6 +65,7 @@
     ui.chat.hidden = next !== 'chat';
     $('back').hidden = next !== 'chat' && !(next === 'pair' && paired);
     $('new').hidden = next !== 'list';
+    closeMenus();
     controls();
   }
   function controls() {
@@ -73,14 +75,19 @@
     const canWrite = active && Boolean(chat) && !chat?.needsRecovery && hasDraft;
     $('new').disabled = !active || !list;
     $('handoff').disabled = !active || !chat || running;
+    // Nút tròn: Gửi khi rảnh; khi agent chạy, có chữ thì Chen ngang, ô trống thì Dừng. Xếp hàng và Dừng nằm trong menu +.
     $('send').hidden = running;
     $('send').disabled = !canWrite;
-    $('steer').hidden = !running;
+    $('steer').hidden = !running || !hasDraft;
     $('steer').disabled = !canWrite || !chat?.steer;
-    $('enqueue').hidden = !running;
-    $('enqueue').disabled = !canWrite;
-    $('stop').hidden = !running;
+    $('enqueue').disabled = !running || !canWrite;
+    $('stop').hidden = !running || hasDraft;
     $('stop').disabled = !active;
+    $('menu-stop').disabled = !running || !active;
+    $('quota').disabled = !list;
+    ui.draft.placeholder = running ? 'Chen ngang, hoặc bấm + để xếp hàng' : 'Nhắn cho agent…';
+    $('enqueue-note').textContent = hasDraft ? 'Gửi khi agent xong lượt này' : 'Gõ tin trước, rồi chọn Xếp hàng';
+    $('handoff-note').textContent = running ? 'Dừng agent trước khi bàn giao' : 'Chuyển phiên cho tài khoản khác';
     $('undo').hidden = !chat?.staged;
     $('undo').disabled = !active;
     $('older').disabled = !active;
@@ -359,6 +366,7 @@
     session = id;
     storage('crew-open/' + paired?.id, id);
     ui.draft.value = storage(draftKey()) ?? '';
+    grow();
     $('compose-status').textContent = '';
     $('chat-title').textContent = 'Hội thoại';
     $('chat-status').textContent = 'Đang tải…';
@@ -604,7 +612,13 @@
     if (data && session === id) renderChat(data, true);
   });
 
-  ui.draft.addEventListener('input', () => { storage(draftKey(), ui.draft.value); controls(); });
+  function grow() {
+    const field = ui.draft;
+    if (!field.style) return;
+    field.style.height = 'auto';
+    field.style.height = Math.min(field.scrollHeight, 160) + 'px';
+  }
+  ui.draft.addEventListener('input', () => { storage(draftKey(), ui.draft.value); grow(); controls(); });
   async function send(action) {
     if (!ui.draft.value.trim() || !session) return;
     const target = session, value = ui.draft.value, key = draftKey();
@@ -613,6 +627,7 @@
     if (result && session === target && ui.draft.value === value) {
       ui.draft.value = '';
       storage(key, null);
+      grow();
       $('compose-status').textContent = action === 'steer' ? 'Mac đã nhận yêu cầu chen ngang.' :
         action === 'enqueue' ? 'Mac đã nhận tin để xếp hàng.' : 'Mac đã nhận tin.';
     }
@@ -650,7 +665,9 @@
 
   function dialog(title, submitTitle) {
     $('options-title').textContent = title;
-    $('confirm-options').textContent = submitTitle;
+    $('confirm-options').textContent = submitTitle ?? '';
+    $('confirm-options').hidden = !submitTitle;
+    closeMenus();
     $('options-fields').replaceChildren();
     $('options-error').textContent = '';
     ui.dialog.showModal();
@@ -683,12 +700,55 @@
     }
     dialogAction = () => call('handoff', {session: current.id, account: account.value, confirmLinked: confirm.checked}, dialogError);
   });
+  $('quota').addEventListener('click', () => {
+    dialog('Hạn mức tài khoản');
+    const accounts = list?.accounts ?? [];
+    $('options-fields').append(...(accounts.length ? accounts.map(accountCard) : [text('p', 'Chưa có tài khoản.')]));
+    dialogAction = null;
+  });
+  $('menu-stop').addEventListener('click', () => call('stop', {session}));
+
+  // Menu nhỏ: ⋯ ở thanh trên (phiên), + ở ô soạn (xếp hàng, dừng).
+  const menus = [['more', 'session-menu', 'below'], ['plus', 'compose-menu', 'above']];
+  function closeMenus() {
+    for (const [trigger, menu] of menus) {
+      $(menu).hidden = true;
+      $(trigger).ariaExpanded = 'false';
+    }
+  }
+  for (const [trigger, menu, side] of menus) {
+    $(trigger).addEventListener('click', event => {
+      event.stopPropagation();
+      const node = $(menu), open = node.hidden;
+      closeMenus();
+      if (!open) return;
+      const box = $(trigger).getBoundingClientRect();
+      node.style.top = node.style.bottom = node.style.left = node.style.right = '';
+      if (side === 'below') {
+        node.style.top = Math.round(box.bottom + 4) + 'px';
+        node.style.right = Math.max(12, Math.round(innerWidth - box.right)) + 'px';
+      } else {
+        node.style.bottom = Math.round(innerHeight - box.top + 8) + 'px';
+        node.style.left = Math.max(12, Math.round(box.left)) + 'px';
+      }
+      node.hidden = false;
+      $(trigger).ariaExpanded = 'true';
+      node.querySelector('button:not(:disabled)')?.focus({preventScroll: true});
+    });
+    $(menu).addEventListener('click', event => { if (event.target.closest('button')) closeMenus(); });
+  }
+  document.addEventListener('click', event => {
+    if (!event.target.closest?.('.menu')) closeMenus();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenus(); });
+
   function dialogError(error) { $('options-error').textContent = error; }
   $('close-options').addEventListener('click', () => ui.dialog.close());
   $('options-form').addEventListener('submit', async event => {
     event.preventDefault();
     $('confirm-options').disabled = true;
-    const result = await dialogAction?.();
+    if (!dialogAction) { ui.dialog.close(); return; }
+    const result = await dialogAction();
     $('confirm-options').disabled = false;
     if (!result) return;
     ui.dialog.close();
