@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFAF8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.trycloudflare.com ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Điều khiển từ xa · CREW</title>
+  <link rel="stylesheet" href="./remote.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./icon-192.png">
+  <script src="./wire.js" defer></script>
+  <script src="./remote.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="./icon-192.png" alt="" width="32" height="32"><strong>CREW</strong></div>
+    <button id="back" hidden>Về danh sách</button>
+    <button id="new" class="primary" hidden>Phiên mới</button>
+  </header>
+  <div id="connection" class="connection" role="status">Đang kết nối với Mac…</div>
+  <main id="pair" class="page pair" hidden>
+    <h1>Điều khiển từ xa</h1>
+    <p id="pair-note">Mở CREW trên Mac và quét mã QR để ghép điện thoại.</p>
+    <form id="pair-form" class="form">
+      <label id="pair-name-label" for="pair-name">Tên thiết bị</label>
+      <input id="pair-name" maxlength="60" autocomplete="off">
+      <label id="pair-link-label" for="pair-link">Liên kết từ Mac</label>
+      <input id="pair-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Dán liên kết từ CREW">
+      <button id="pair-button" class="primary" type="submit">Ghép thiết bị</button>
+    </form>
+  </main>
+  <main id="sessions" class="page" hidden>
+    <div class="page-heading"><h1>Phiên</h1><span class="counter" id="waiting"></span></div>
+    <input id="search" type="search" aria-label="Tìm phiên" placeholder="Tìm phiên hoặc thư mục">
+    <div id="projects"></div>
+    <div class="project-pages">
+      <button id="previous-page" hidden>Trang trước</button>
+      <button id="next-page" hidden>Phiên cũ hơn</button>
+    </div>
+    <details class="accounts">
+      <summary>Hạn mức tài khoản</summary>
+      <div id="accounts"></div>
+    </details>
+    <button id="push" hidden>Bật thông báo</button>
+    <p id="install-tip" class="project-detail" hidden>Thêm CREW vào màn hình chính để bật thông báo trên iPhone.</p>
+    <details class="pair-help">
+      <summary>Kết nối lại khi Mac đổi địa chỉ</summary>
+      <p>Quét mã cập nhật địa chỉ hoặc dán liên kết cập nhật từ Mac.</p>
+      <button id="show-pair">Dán liên kết mới</button>
+    </details>
+  </main>
+  <main id="chat" class="chat" hidden>
+    <div class="chat-bar">
+      <div><h1 id="chat-title"></h1><p id="chat-status"></p></div>
+      <button id="handoff">Bàn giao</button>
+    </div>
+    <div id="messages" class="messages" tabindex="0" aria-label="Hội thoại">
+      <button id="older" hidden>Xem tin trước</button>
+      <div id="timeline"></div>
+      <div id="pending"></div>
+    </div>
+    <form id="compose" class="compose">
+      <div id="recovery" class="choices" hidden>
+        <button id="resume" type="button">Tiếp tục tin chờ</button>
+        <button id="discard" type="button">Bỏ qua tin dở</button>
+      </div>
+      <div id="compose-status" class="feedback" role="status"></div>
+      <label class="sr-only" for="draft">Tin nhắn</label>
+      <textarea id="draft" rows="2" maxlength="24000" placeholder="Nhắn cho agent…"></textarea>
+      <div class="compose-actions">
+        <button id="stop" class="quiet-danger" type="button" hidden>Dừng</button>
+        <button id="undo" type="button" hidden>Thu hồi</button>
+        <span class="spacer"></span>
+        <button id="enqueue" type="button" hidden>Xếp hàng</button>
+        <button id="steer" class="primary" type="button" hidden>Chen ngang</button>
+        <button id="send" class="primary" type="submit">Gửi</button>
+      </div>
+    </form>
+  </main>
+  <dialog id="options">
+    <form id="options-form" class="form">
+      <div class="dialog-head"><h2 id="options-title"></h2><button id="close-options" type="button" aria-label="Đóng">Đóng</button></div>
+      <div id="options-fields"></div>
+      <p id="options-error" class="feedback" role="status"></p>
+      <button class="primary" id="confirm-options" type="submit">Tiếp tục</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
