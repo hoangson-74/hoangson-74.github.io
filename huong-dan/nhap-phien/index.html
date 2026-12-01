@@ -144,24 +144,24 @@
           <ol>
             <li>Ở thanh bên, mở <strong>Nhập phiên</strong>.</li>
             <li>Chọn <strong>Tài khoản nguồn</strong> đang dùng ở Claude Code hoặc Codex và đánh dấu phiên cần nhập. Bạn có thể lọc theo thư mục. Phiên con được đánh dấu theo, bạn bỏ được từng phiên.</li>
-            <li>CREW tự chọn cách phù hợp. Chọn <strong>Luân phiên với Claude Code</strong> hoặc <strong>Luân phiên với Codex</strong> để làm tiếp trên phiên gốc, hoặc chọn <strong>Nhân bản</strong>.</li>
-            <li>Xem trước lịch sử và kiểm tra môi trường làm việc. Bấm <strong>Nhập và mở phiên</strong> hoặc <strong>Tạo bản sao</strong> theo cách đã chọn.</li>
+            <li>Chọn một trong hai cách: <strong>Làm tiếp đúng phiên này</strong> hoặc <strong>Tạo bản sao</strong>.</li>
+            <li>Xem trước lịch sử rồi bấm <strong>Mở phiên</strong> hoặc <strong>Tạo bản sao</strong> theo cách đã chọn.</li>
           </ol>
-          <figure class="shot"><div class="shot-frame shot-dialog"><img src="/assets/img/import-0915.webp" width="870" height="704" loading="lazy" alt="Màn Nhập phiên với hai lựa chọn Luân phiên với Claude Code bằng cùng tài khoản và Nhân bản."></div></figure>
+          <figure class="shot"><div class="shot-frame shot-dialog"><img src="/assets/img/import-0915.webp" width="870" height="704" loading="lazy" alt="Màn Nhập phiên. Ảnh chụp trên bản 0.9.15, tên các lựa chọn đã đổi ở bản 0.9.16."></div></figure>
 
           <h2 id="hai-cach">Chọn cách nào</h2>
           <div class="table-wrap"><table class="table">
             <thead><tr><th scope="col">Cách</th><th scope="col">Làm gì</th><th scope="col">Khi nào dùng</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Luân phiên</th><td>CREW làm tiếp đúng phiên gốc, trong thư mục gốc. Lịch sử ghi chung với Claude Code hoặc Codex.</td><td>Bạn muốn làm tiếp cùng một phiên ở cả hai nơi bằng cùng tài khoản.</td></tr>
-              <tr><th scope="row">Nhân bản</th><td>CREW tạo phiên mới có lịch sử riêng từ phiên gốc. Bạn có thể sao thư mục làm việc hoặc dùng chung thư mục gốc.</td><td>Bạn muốn thử một hướng khác. Chọn sao thư mục để các thay đổi tệp nằm riêng.</td></tr>
+              <tr><th scope="row">Làm tiếp đúng phiên này</th><td>CREW làm tiếp đúng phiên gốc, trong thư mục gốc. Lịch sử ghi chung với Claude Code hoặc Codex.</td><td>Bạn muốn làm tiếp cùng một phiên ở cả hai nơi bằng cùng tài khoản.</td></tr>
+              <tr><th scope="row">Tạo bản sao</th><td>CREW tạo phiên mới có lịch sử riêng từ phiên gốc. Mặc định bản sao làm trong thư mục gốc, không chép tệp.</td><td>Bạn muốn thử một hướng khác mà không đụng tới phiên gốc. Chọn <strong>Sao thư mục làm việc</strong> nếu muốn các thay đổi tệp nằm riêng.</td></tr>
             </tbody>
           </table></div>
-          <p>Khi chỉ có thể <strong>Nhân bản</strong>, CREW hiện lý do. Nếu phiên cần bộ máy AI mới hơn, bấm <strong>Mở Bộ máy AI</strong>, chọn bộ máy tương thích đã cài trên Mac, rồi quay lại bấm <strong>Kiểm tra lại</strong>.</p>
+          <p>Khi chỉ có thể <strong>Tạo bản sao</strong>, CREW hiện lý do. Phiên cũ chưa ghi tài khoản chủ vẫn làm tiếp được sau một lần xác nhận. Nếu phiên cần bộ máy AI mới hơn, bấm <strong>Mở Bộ máy AI</strong>, chọn bộ máy tương thích đã cài trên Mac, rồi quay lại bấm <strong>Kiểm tra lại</strong>.</p>
 
           <h2 id="luan-phien">Làm tiếp cùng một phiên ở hai nơi</h2>
           <ol>
-            <li>Sau khi nhập bằng <strong>Luân phiên</strong>, gửi một tin nhắn trong CREW và đợi lượt đó chạy xong.</li>
+            <li>Sau khi nhập bằng <strong>Làm tiếp đúng phiên này</strong>, gửi một tin nhắn trong CREW và đợi lượt đó chạy xong.</li>
             <li>Với cùng tài khoản, dùng <code>/resume</code> trong Claude Code hoặc chạy <code>codex resume</code> trong Terminal. Chọn lại đúng phiên để thấy phần vừa làm trong CREW.</li>
             <li>Sau khi lượt ở Claude Code hoặc Codex chạy xong, quay lại phiên đang mở trong CREW để xem lượt mới và làm tiếp.</li>
           </ol>
@@ -169,17 +169,17 @@
 
           <h2 id="ban-sao">Bản sao thư mục</h2>
           <ul>
-            <li>Nếu chọn <strong>Sao thư mục làm việc</strong>, bản sao mặc định nằm trong thư mục cá nhân, ở <code>CREW/Bản sao</code>.</li>
+            <li>Chỉ khi chọn <strong>Sao thư mục làm việc</strong>, CREW mới chép tệp. Bản sao mặc định nằm trong thư mục cá nhân, ở <code>CREW/Bản sao</code>.</li>
             <li>Với kho Git, bản sao có kho riêng và giữ cả thay đổi chưa commit, tệp chưa theo dõi.</li>
             <li>Nhiều phiên dùng chung một thư mục thì thư mục chỉ được sao một lần.</li>
           </ul>
           <p>Trong phiên bản sao, bạn có thể nhờ agent thêm kết nối MCP rồi duyệt qua thẻ của CREW.</p>
-          <div class="callout"><p class="callout-title">Lưu ý</p><p>Nếu thư mục có tệp iCloud hoặc Google Drive chưa tải về máy, CREW dừng và ghi tên tệp. Bạn tải tệp bằng Finder rồi nhập lại, hoặc chọn bỏ qua.</p></div>
+          <div class="callout"><p class="callout-title">Lưu ý</p><p>Nếu thư mục có tệp iCloud hoặc Google Drive chưa tải về máy, CREW dừng và ghi tên tệp. Bạn tải tệp bằng Finder rồi nhập lại, hoặc chọn bỏ qua. Nếu một lần sao bị ngắt giữa chừng, bấm <strong>Xoá thư mục tạm</strong> để dọn rồi nhập lại.</p></div>
         </div>
 
         <figure class="video-slot">
           <div class="video-frame"><video controls playsinline preload="none" poster="/assets/video/04-nhap-phien.jpg"><source src="/assets/video/04-nhap-phien.mp4" type="video/mp4"></video></div>
-          <figcaption>Video thao tác trên phiên bản trước 0.9.15.</figcaption>
+          <figcaption>Video thao tác trên phiên bản trước 0.9.15. Tên các lựa chọn đã đổi ở bản 0.9.16.</figcaption>
         </figure>
 
         <footer class="docs-foot">
