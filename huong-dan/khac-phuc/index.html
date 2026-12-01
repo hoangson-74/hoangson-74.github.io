@@ -147,15 +147,16 @@
           <div class="table-wrap"><table class="table">
             <thead><tr><th scope="col">Gặp gì</th><th scope="col">Làm gì</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Không mở được app</th><td>Làm lại bước <strong>Vẫn mở</strong> ở <a href="/nhan-vien/cai-dat/#mo-lan-dau">0.1 · Mở lần đầu</a>.</td></tr>
+              <tr><th scope="row">Không mở được app</th><td>Kiểm tra cấu hình máy và <a href="#macos-chan-mo">cài lại từ bản tải chính thức</a>.</td></tr>
               <tr><th scope="row">Bị hỏi quyền thư mục nhiều lần</th><td>Bật <strong>Truy cập toàn bộ ổ đĩa</strong> cho Crew, xem <a href="/nhan-vien/bat-quyen/#toan-bo-o-dia">0.2 · Bật quyền</a>.</td></tr>
               <tr><th scope="row">Báo hết đăng nhập</th><td>Vào <span class="duong-di"><span>Cài đặt</span><span>Tài khoản</span></span>, bấm <strong>Đăng nhập lại</strong>.</td></tr>
               <tr><th scope="row">Hết hạn mức</th><td>Bấm <strong>Bàn giao</strong> sang tài khoản khác.</td></tr>
             </tbody>
           </table></div>
 
-          <h2 id="macos-chan-mo">macOS báo không thể xác minh CREW</h2>
-          <p>Đây là cảnh báo Gatekeeper bình thường với bản dùng thử chưa công chứng Apple. Đóng hộp thoại, mở <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</strong>, kéo xuống dưới và chọn <strong>Vẫn mở</strong> cho CREW. Xem thêm tại <a href="/huong-dan/bat-dau/#mo-lan-dau">Bắt đầu</a>.</p>
+          <h2 id="macos-chan-mo">Không mở được CREW</h2>
+          <p>Kiểm tra máy dùng chip Apple Silicon (M1 trở lên) và chạy macOS 14 trở lên. Nếu macOS báo không thể xác minh ứng dụng, tải lại bản mới nhất từ <a href="/tai-ve/">Tải về</a> và đối chiếu mã SHA-256 trên trang đó. Bản từ 0.9.15 đã ký Developer ID và được Apple chứng nhận.</p>
+          <p>Nếu đang dùng CREW, thoát bằng <kbd>⌘Q</kbd> rồi thay đúng bản cũ. Sau đó mở CREW trong thư mục <strong>Ứng dụng</strong>.</p>
 
           <h2 id="het-han-dang-nhap">Tài khoản báo hết hạn đăng nhập hoặc chạm hạn mức</h2>
           <ul>
@@ -199,7 +200,7 @@
         <p class="label">Trên trang này</p>
         <ul class="docs-toc-list">
           <li><a href="#loi-hay-gap">Lỗi hay gặp với máy mới</a></li>
-          <li><a href="#macos-chan-mo">macOS báo chưa xác minh</a></li>
+          <li><a href="#macos-chan-mo">Không mở được CREW</a></li>
           <li><a href="#het-han-dang-nhap">Hết hạn đăng nhập / hạn mức</a></li>
           <li><a href="#bo-may-va-gemini">Bộ máy AI &amp; Gemini</a></li>
           <li><a href="#mcp-va-oauth">MCP &amp; OAuth</a></li>

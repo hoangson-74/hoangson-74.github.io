@@ -135,15 +135,15 @@
       <div class="container">
         <p class="label">Phụ lục A</p>
         <h1>Tải CREW cho Mac</h1>
-        <p class="lede">Bộ cài đóng gói sẵn Claude Code và Codex để máy Mac mới có thể chạy ngay sau khi giải nén. Bạn dùng trực tiếp tài khoản AI hoặc khoá API của chính mình.</p>
+        <p class="lede">Bản cài công khai đã ký Developer ID và được Apple chứng nhận. CREW có sẵn Claude Code và Codex, dùng trực tiếp tài khoản AI hoặc khoá API của bạn.</p>
 
         <div class="btn-row mt-6">
-          <a class="btn btn-primary btn-lg btn-stack" href="https://github.com/hoangson-74/crew/releases/download/v0.9.13/CREW-0.9.13.zip" data-site-dl download>
+          <a class="btn btn-primary btn-lg btn-stack" href="https://github.com/hoangson-74/crew/releases/latest" data-site-dl download>
             <span class="btn-main">
               <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-              Tải CREW <span data-site-version>0.9.13</span> (.zip)
+              Tải CREW <span data-site-version></span> (.zip)
             </span>
-            <span class="btn-sub">macOS <span data-site-macos>14</span>+ · Chip Apple Silicon · <span data-site-size>321 MB</span></span>
+            <span class="btn-sub">macOS <span data-site-macos>14</span>+ · Chip Apple Silicon</span>
           </a>
           <a class="btn btn-secondary btn-lg" href="/nhat-ky/">Xem nhật ký phiên bản</a>
         </div>
@@ -157,18 +157,18 @@
           <div class="btn-row" style="justify-content: space-between;">
             <div>
               <p class="label">Thông tin bản phát hành</p>
-              <h2 class="h3" id="file-info-h"><span class="mono" data-site-filename>CREW-0.9.13.zip</span></h2>
+              <h2 class="h3" id="file-info-h"><span class="mono" data-site-filename>Tệp ZIP của CREW</span></h2>
             </div>
             <span class="pill pill-accent">Apple Silicon (arm64)</span>
           </div>
 
           <dl class="kv">
             <dt>Phiên bản</dt>
-            <dd data-site-version>0.9.13</dd>
+            <dd data-site-version>—</dd>
             <dt>Ngày phát hành</dt>
-            <dd data-site-released>29-11-2026</dd>
+            <dd data-site-released>—</dd>
             <dt>Dung lượng</dt>
-            <dd data-site-size>321 MB</dd>
+            <dd data-site-size>—</dd>
             <dt>Hệ điều hành</dt>
             <dd>macOS <span data-site-macos>14</span> (Sonoma) trở lên, chip Apple Silicon (M1 trở lên)</dd>
             <dt>Bộ máy đi kèm</dt>
@@ -178,13 +178,13 @@
           <div class="mt-4">
             <p class="small"><strong>Mã kiểm tra tệp tải về</strong></p>
             <div class="copy-box">
-              <span class="copy-value" id="sha256-val" data-site-sha256>cd6d92e5fc7333c3b42f93980bdea16d93f066b72ddda3e5cff44270e1104da6</span>
+              <span class="copy-value" id="sha256-val" data-site-sha256>—</span>
               <button type="button" class="btn btn-secondary btn-sm" data-copy-target="#sha256-val">
                 <span data-copy-label>Sao chép</span>
               </button>
             </div>
             <p class="small muted mt-3">Để tự đối chiếu tệp vừa tải trong Terminal, chạy lệnh:</p>
-            <pre><code id="shasum-cmd">shasum -a 256 ~/Downloads/<span data-site-filename>CREW-0.9.13.zip</span></code></pre>
+            <pre><code id="shasum-cmd">shasum -a 256 ~/Downloads/<span data-site-filename>CREW-x.y.z.zip</span></code></pre>
           </div>
         </div>
       </div>
@@ -199,11 +199,11 @@
 
         <ol class="crew-steps">
           <li><h3>Giải nén tệp tải về</h3>
-            <p>Mở thư mục Tải về và nhấp đúp vào <code data-site-filename>CREW-0.9.13.zip</code>. Bạn sẽ thấy ứng dụng CREW trong cùng thư mục.</p></li>
+            <p>Mở thư mục Tải về và nhấp đúp vào tệp ZIP. Bạn sẽ thấy ứng dụng CREW trong cùng thư mục.</p></li>
           <li><h3>Kéo CREW vào Ứng dụng</h3>
-            <p>Mở Finder, rồi kéo CREW vào mục Ứng dụng. Nếu bạn cập nhật, hãy thoát bản đang dùng trước để có thể thay ứng dụng.</p></li>
+            <p>Mở Finder, rồi kéo CREW vào mục <strong>Ứng dụng</strong>. Nếu đang dùng CREW, thoát bằng <kbd>⌘Q</kbd> rồi thay đúng bản cũ.</p></li>
           <li><h3>Mở lần đầu</h3>
-            <p>Bấm chuột phải vào CREW rồi chọn <strong>Mở</strong>. Nếu macOS vẫn chặn, vào <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</strong> và bấm <strong>Vẫn mở</strong> ở mục CREW.</p>
+            <p>Trong thư mục <strong>Ứng dụng</strong>, nhấp đúp vào <strong>CREW</strong> để mở.</p>
             <img src="/assets/img/folder-090.webp" alt="Màn chọn thư mục làm việc sau khi CREW đã mở" loading="lazy"></li>
           <li><h3>Dùng tài khoản AI của bạn</h3>
             <p>Nếu CREW tìm thấy Claude Code hoặc Codex trên máy, bấm <strong>Dùng tài khoản này</strong>. Bạn có thể thêm tài khoản khác trong Cài đặt.</p>
@@ -212,15 +212,15 @@
 
         <div class="callout mt-6">
           <p class="callout-title">Cần xem kỹ màn Thiết lập máy lần đầu?</p>
-          <p>Xem hướng dẫn từng bước tại <a href="/huong-dan/bat-dau/">Hướng dẫn bắt đầu</a> — bao gồm cách vượt thông báo macOS, đăng nhập Claude/Codex/Gemini và nhập Gói thiết lập <code>.crewpack</code> từ máy cũ.</p>
+          <p><a href="/huong-dan/bat-dau/">Hướng dẫn bắt đầu</a> chỉ từng bước đăng nhập Claude, Codex hoặc Gemini và nhập Gói thiết lập <code>.crewpack</code> từ máy cũ.</p>
         </div>
       </div>
     </section>
 
     <section class="section-tight container">
-      <h2>Bản 0.9.13</h2>
-      <p>Phiên bản sao lưu được lịch sử Claude sau khi bàn giao. Kèm các thay đổi của 0.9.12: Enter chen ngang khi agent đang chạy, ⌘Enter xếp hàng, màn Nhập phiên tự hiện mọi phiên. Máy đã cài 0.9.11 trở lên tự cập nhật.</p>
-      <a href="/nhat-ky/#v0913" class="btn btn-secondary">Đọc thay đổi trong 0.9.13</a>
+      <h2>Bản 0.9.15</h2>
+      <p>Với cùng tài khoản, bạn có thể luân phiên làm tiếp một phiên giữa CREW và Claude Code hoặc Codex. Khung chat cũng giữ đúng chỗ khi bạn cuộn lên đọc tin cũ.</p>
+      <a href="/nhat-ky/#v0915" class="btn btn-secondary">Đọc thay đổi trong 0.9.15</a>
     </section>
 
     <!-- System Requirements -->
@@ -265,7 +265,7 @@
       <div class="container">
         <div class="card">
           <h2 class="h3" id="update-h">Cập nhật</h2>
-          <p class="mt-3">Khi có bản mới, bạn chỉ cần thoát CREW, tải tệp ZIP mới nhất tại trang này, giải nén và thay tệp trong Applications. Toàn bộ danh sách tài khoản, lịch sử phiên và cấu hình đều nằm trong thư mục dữ liệu người dùng trên máy Mac và được giữ nguyên.</p>
+          <p class="mt-3">Để cập nhật bằng tệp ZIP, tải bản mới nhất tại trang này và giải nén. Nếu đang dùng CREW, thoát bằng <kbd>⌘Q</kbd> rồi thay đúng bản cũ. Danh sách tài khoản, lịch sử phiên và cấu hình nằm trong thư mục dữ liệu người dùng trên máy Mac.</p>
           <p class="mt-4"><a class="link-arrow" href="/nhat-ky/">Xem có gì mới ở từng phiên bản <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
