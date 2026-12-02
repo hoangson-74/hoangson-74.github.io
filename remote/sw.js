@@ -1,21 +1,22 @@
 'use strict';
 
-const version = '0.9.21-remote';
-const assetCache = 'crew-remote-static-' + version;
+const version = '0.9.22-remote';
+const assetRevision = '0.9.22-remote.2';
+const assetCache = 'crew-remote-static-' + assetRevision;
 const root = new URL('./', self.registration.scope);
 const assets = {
-  'index.html': 'sha256-Pdzk/y7OxHjU19iT0KO4aBE9O9iLrDrPA9VE0P6d888=',
+  'index.html': 'sha256-Pm/n+69Z/Uh45DUhOcQrwpNMtG7VsgI+zUN4G1vnTfg=',
   'remote.css': 'sha256-kFnrbCO2IyAR7c2usReafy7P0L+FrMmqWnGh7fH0lBY=',
   'wire.js': 'sha256-zoR4XPpJl5ao/3tgrOxhmQOHQgHhnnQvGAwjXHzV96Y=',
   'vendor/jsQR.js': 'sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk=',
   'vendor/jsQR-LICENSE.txt': 'sha256-xllut76FgcGL5zbIRvuRc7aezPbvlMUTWJPsVr2Sugg=',
-  'remote.js': 'sha256-czKA4d2SfDR2NQxxvI4hJRnm30izhVY8bGcyQ/nyC1U=',
+  'remote.js': 'sha256-KZjrScwldACHTzeXFKZWccT41+lk8qQ0z8tAbRKNCGI=',
   'manifest.webmanifest': 'sha256-B9Y7vjAT6wSvazDq/20Ae3FwkeJZJTKNteJYxrcvyHI=',
   'icon-192.png': 'sha256-13DkjKMwZSyJtdZAM2DqBNpZfvS+TKnQz/zxTm+QTgA=',
   'icon-512.png': 'sha256-BsI3fjqYCgHEAcGpDx/2hRkDiHtx9bmBiGQG6lbLHt4='
 };
 const versioned = new Set(['remote.css', 'wire.js', 'vendor/jsQR.js', 'remote.js']);
-const pathFor = name => new URL(name + (versioned.has(name) ? '?v=' + version : ''), root);
+const pathFor = name => new URL(name + (versioned.has(name) ? '?v=' + assetRevision : ''), root);
 const home = client => {
   const url = new URL(client.url);
   return url.origin === root.origin && [root.pathname, new URL('index.html', root).pathname].includes(url.pathname);
@@ -43,8 +44,8 @@ self.addEventListener('activate', event => {
     const windows = await self.clients.matchAll({type: 'window'});
     for (const client of windows.filter(home)) {
       const url = new URL(client.url);
-      if (url.searchParams.get('build') === version) continue;
-      url.searchParams.set('build', version);
+      if (url.searchParams.get('build') === assetRevision) continue;
+      url.searchParams.set('build', assetRevision);
       // Navigation waits for activation to finish.
       client.navigate(url.href).catch(() => {});
     }
@@ -101,11 +102,11 @@ self.addEventListener('notificationclick', event => {
   event.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(async windows => {
     const client = windows.find(home);
     if (!client) await self.clients.openWindow(link.href);
-    else if (new URL(client.url).searchParams.get('build') === version) {
+    else if (new URL(client.url).searchParams.get('build') === assetRevision) {
       await client.focus();
       client.postMessage({type: 'crew-open-notification', target: link.hash});
     } else {
-      link.searchParams.set('build', version);
+      link.searchParams.set('build', assetRevision);
       const updated = await client.navigate(link.href);
       await updated?.focus();
     }

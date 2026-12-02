@@ -5,7 +5,8 @@
     document.body.replaceChildren();
     return;
   }
-  const version = '0.9.21-remote';
+  const version = '0.9.22-remote';
+  const assetRevision = '0.9.22-remote.2';
   const serviceWorkers = navigator.serviceWorker;
   const pageVersion = document.querySelector?.('meta[name="crew-mobile-version"]')?.content;
   if (/^https?:/.test(location.protocol) && (pageVersion !== version || typeof CrewWire === 'undefined' ||
@@ -29,7 +30,7 @@
   const initialLink = takeLink();
   if (/^https?:/.test(location.protocol)) {
     const page = new URL(location.href);
-    page.searchParams.set('build', version);
+    page.searchParams.set('build', assetRevision);
     history.replaceState(null, '', page);
   }
 
@@ -176,6 +177,7 @@
       if (url.origin !== location.origin || url.username || url.password
           || url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
       const params = new URLSearchParams(url.hash.slice(1));
+      if (['v', 'endpoint', 'code', 'key'].some(name => params.getAll(name).length > 1)) return;
       const value = {endpoint: params.get('endpoint'), id: params.get('code'), key: params.get('key')};
       if (params.get('v') !== '1' || !CrewWire.validEndpoint(value.endpoint)) return;
       if (value.id === null && value.key === null) return {endpoint: value.endpoint, update: true};
@@ -345,7 +347,8 @@
       video.hidden = false;
       await video.play();
       if (scan !== attempt) return;
-      status.textContent = 'Đưa mã QR ghép thiết bị trên Mac vào khung hình.';
+      status.textContent = paired ? 'Đưa mã QR từ CREW trên Mac vào khung hình.'
+        : 'Đưa mã QR ghép thiết bị trên Mac vào khung hình.';
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d', {willReadFrequently: true});
       if (!context) throw Error('camera');
@@ -362,7 +365,7 @@
           const result = jsQR(context.getImageData(0, 0, width, height).data, width, height, {inversionAttempts: 'dontInvert'});
           if (result) {
             const code = validLink(result.data);
-            if (code && !code.update) {
+            if (code && (!code.update || paired)) {
               stopScan();
               pairDevice(code);
               return;
@@ -1402,7 +1405,7 @@
     const account = chooseAccount(current.account);
     $('confirm-options').disabled = !account.options.length;
     if (current.confirmLinked) {
-      $('options-fields').append(text('p', 'Tin mới sẽ nằm trong CREW. Ứng dụng hãng giữ hội thoại đến đây.'));
+      $('options-fields').append(text('p', 'Mỗi tài khoản giữ lịch sử riêng. Tài khoản nhận được bản tóm tắt.'));
     }
     dialogAction = () => call('handoff', {session: current.id, account: account.value, confirmLinked: current.confirmLinked === true}, dialogError);
   });
