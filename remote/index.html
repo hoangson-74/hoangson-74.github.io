@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFAF8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F8F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1B1A" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="referrer" content="no-referrer">
+  <meta name="crew-mobile-version" content="0.9.21-remote">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.trycloudflare.com ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Điều khiển từ xa · CREW</title>
-  <link rel="stylesheet" href="./remote.css">
+  <link rel="stylesheet" href="./remote.css?v=0.9.21-remote" integrity="sha256-kFnrbCO2IyAR7c2usReafy7P0L+FrMmqWnGh7fH0lBY=">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" href="./icon-192.png">
-  <script src="./wire.js" defer></script>
-  <script src="./remote.js" defer></script>
+  <script src="./wire.js?v=0.9.21-remote" integrity="sha256-zoR4XPpJl5ao/3tgrOxhmQOHQgHhnnQvGAwjXHzV96Y=" defer></script>
+  <script src="./vendor/jsQR.js?v=0.9.21-remote" integrity="sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk=" defer></script>
+  <script src="./remote.js?v=0.9.21-remote" integrity="sha256-czKA4d2SfDR2NQxxvI4hJRnm30izhVY8bGcyQ/nyC1U=" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="top-side">
       <button id="back" class="icon-button" type="button" aria-label="Về danh sách" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="device" class="icon-button" type="button" aria-label="Kết nối Mac" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
     </div>
     <div class="top-title">
       <span class="brand">CREW</span>
-      <div class="chat-heading"><h1 id="chat-title"></h1><p id="chat-status"></p></div>
+      <span class="chat-heading">Phiên Cá nhân</span>
     </div>
     <div class="top-side end">
       <button id="new" class="icon-button accent" type="button" aria-label="Phiên mới" hidden><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></button>
@@ -33,19 +36,30 @@
     </div>
   </header>
   <div id="connection" class="connection" role="status">Đang kết nối với Mac…</div>
+  <p id="startup-reload" class="connection">Nếu CREW đang cập nhật, hãy <a href="">tải lại trang</a>.</p>
+  <p id="compatibility" class="connection" role="status" hidden></p>
   <main id="pair" class="page pair" hidden>
     <h1>Kết nối với Mac</h1>
-    <p id="pair-note">Mở CREW trên Mac và quét mã QR để ghép điện thoại.</p>
+    <p id="pair-note">Trên Mac, mở CREW và bấm Tạo mã thêm thiết bị.</p>
+    <p id="pair-install-tip" class="hint" hidden>Nên thêm CREW vào Màn hình chính trước (Chia sẻ → Thêm vào Màn hình chính). Mở từ biểu tượng CREW rồi bấm Quét mã QR.</p>
+    <button id="scan-qr" class="primary wide" type="button" hidden>Quét mã QR</button>
+    <section id="qr-scanner" class="qr-scanner" aria-label="Quét mã QR" hidden>
+      <video id="qr-video" autoplay muted playsinline hidden></video>
+      <p id="qr-status" role="status"></p>
+      <button id="cancel-scan" class="secondary wide" type="button">Huỷ</button>
+    </section>
     <form id="pair-form" class="form">
       <label id="pair-name-label" for="pair-name">Tên thiết bị</label>
       <input id="pair-name" maxlength="60" autocomplete="off">
-      <label id="pair-link-label" for="pair-link">Liên kết từ Mac</label>
-      <input id="pair-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Dán liên kết từ CREW">
-      <button id="pair-button" class="primary wide" type="submit">Ghép thiết bị</button>
+      <label id="pair-link-label" for="pair-link">Hoặc dán liên kết ghép đôi</label>
+      <input id="pair-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Dán liên kết ghép đôi từ Mac">
+      <button id="pair-button" class="wide" type="submit" disabled>Ghép thiết bị</button>
+      <button id="change-pair-link" type="button" hidden>Dùng liên kết khác</button>
     </form>
   </main>
   <main id="sessions" class="page" hidden>
     <div class="page-heading"><h1>Phiên</h1><span class="counter" id="waiting"></span></div>
+    <p id="paired-install-tip" class="hint" hidden>Nếu thêm vào Màn hình chính, mở biểu tượng đó và quét mã QR một lần nữa. iPhone giữ dữ liệu riêng cho biểu tượng.</p>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       <input id="search" type="search" aria-label="Tìm phiên" placeholder="Tìm phiên hoặc thư mục" autocomplete="off">
@@ -55,25 +69,52 @@
       <button id="previous-page" class="secondary" hidden>Trang trước</button>
       <button id="next-page" class="secondary" hidden>Phiên cũ hơn</button>
     </div>
-    <details class="accounts group">
-      <summary>Hạn mức tài khoản</summary>
-      <div id="accounts"></div>
-    </details>
-    <div class="list-footer">
-      <button id="push" class="secondary wide" hidden>Bật thông báo</button>
-      <p id="install-tip" class="hint" hidden>Thêm CREW vào màn hình chính để bật thông báo trên iPhone.</p>
+  </main>
+  <main id="notifications" class="page" hidden>
+    <div class="page-heading"><h1>Thông báo</h1></div>
+    <div id="notification-items"></div>
+    <div class="project-pages">
+      <button id="previous-notifications" class="secondary" type="button" hidden>Trang trước</button>
+      <button id="next-notifications" class="secondary" type="button" hidden>Xem thêm</button>
     </div>
-    <details class="pair-help group">
-      <summary>Kết nối lại khi Mac đổi địa chỉ</summary>
-      <p>Quét mã cập nhật địa chỉ hoặc dán liên kết cập nhật từ Mac.</p>
-      <button id="show-pair" class="secondary">Dán liên kết mới</button>
-    </details>
+    <section class="push-settings">
+      <h2>Thông báo trên điện thoại</h2>
+      <div id="push-kinds" hidden>
+        <label><span>Cần duyệt</span><input type="checkbox" role="switch" value="needs"></label>
+        <label><span>Phiên gặp lỗi</span><input type="checkbox" role="switch" value="error"></label>
+        <label><span>Tài khoản AI hết hạn mức</span><input type="checkbox" role="switch" value="quota"></label>
+      </div>
+      <button id="push" class="secondary" type="button" hidden>Bật thông báo đẩy</button>
+      <p id="install-tip" class="hint" hidden>Thêm CREW vào màn hình chính để bật thông báo trên iPhone.</p>
+    </section>
+  </main>
+  <main id="quotas" class="page" hidden>
+    <div class="page-heading"><h1>Hạn mức</h1></div>
+    <div id="accounts"></div>
   </main>
   <main id="chat" class="chat" hidden>
+    <section class="chat-summary" aria-label="Thông tin phiên">
+      <h1 id="chat-title"></h1>
+      <p id="chat-status"></p>
+      <div id="relations"></div>
+    </section>
+    <nav id="chat-tabs" class="chat-tabs" aria-label="Nội dung phiên">
+      <button id="conversation-tab" type="button" aria-current="page">Hội thoại</button>
+      <button id="progress-tab" type="button" hidden>Tiến độ</button>
+      <button id="files-tab" type="button" hidden>Tệp</button>
+    </nav>
+    <div id="details" class="details-panel" hidden>
+      <div id="details-items"></div>
+      <div class="project-pages">
+        <button id="previous-details" class="secondary" type="button" hidden>Trang trước</button>
+        <button id="next-details" class="secondary" type="button" hidden>Xem thêm</button>
+      </div>
+    </div>
     <div id="messages" class="messages" tabindex="0" aria-label="Hội thoại">
       <button id="older" class="secondary" hidden>Xem tin trước</button>
-      <div id="timeline"></div>
+      <div id="focus-item"></div>
       <div id="pending"></div>
+      <div id="timeline"></div>
     </div>
     <form id="compose" class="compose">
       <div id="recovery" class="choices" hidden>
@@ -103,6 +144,11 @@
       <button id="quota" type="button" role="menuitem"><span>Hạn mức tài khoản</span><small>Phần trăm còn lại của mỗi tài khoản</small></button>
     </div>
   </main>
+  <nav id="main-tabs" class="main-tabs" aria-label="Điều hướng chính" hidden>
+    <button id="tab-list" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Phiên</button>
+    <button id="tab-alerts" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 6-3 7-3 8h18c0-1-3-2-3-8M10 20c1 1 3 1 4 0"/></svg><span id="alert-dot" class="status-dot needs" hidden></span></span>Thông báo</button>
+    <button id="tab-quota" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v2m4-6v6m4-10v10"/></svg>Hạn mức</button>
+  </nav>
   <dialog id="options">
     <form id="options-form" class="form">
       <div class="dialog-head"><h2 id="options-title"></h2><button id="close-options" class="icon-button close" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>

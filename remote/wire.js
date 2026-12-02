@@ -50,7 +50,7 @@ const CrewWire = (() => {
   }
 
   class Connection {
-    constructor(endpoint, mode, credentials, deviceName = '') {
+    constructor(endpoint, mode, credentials, deviceName = '', client) {
       if (!validEndpoint(endpoint) || !isID(credentials.id)) throw Error('address');
       const path = mode === 'resume' ? '/v1/socket/resume/' + credentials.id : '/v1/socket';
       this.socket = new WebSocket(endpoint + path);
@@ -58,7 +58,7 @@ const CrewWire = (() => {
       this.step = 0;
       this.ready = this.wait();
       this.socket.addEventListener('message', event => {
-        this.receive(event.data, mode, credentials, deviceName).catch(error => this.close(error));
+        this.receive(event.data, mode, credentials, deviceName, client).catch(error => this.close(error));
       });
       this.socket.addEventListener('close', () => this.close());
       this.socket.addEventListener('error', () => this.close());
@@ -75,7 +75,7 @@ const CrewWire = (() => {
       });
     }
 
-    async receive(data, mode, credentials, deviceName) {
+    async receive(data, mode, credentials, deviceName, client) {
       if (!(data instanceof ArrayBuffer) || data.byteLength > 1000000 || !this.awaiting) throw Error('packet');
       const step = this.step++;
       if (step === 0) {
@@ -84,7 +84,7 @@ const CrewWire = (() => {
         const key = mode === 'pair' ? await secretKey(unb64(credentials.key, 32)) : credentials.key;
         if (mode === 'pair') this.pairSeed = {key, salt: join(challenge, nonce)};
         this.cipher = await createCipher(key, challenge, nonce, mode, credentials.id);
-        const payload = await this.cipher.seal({proof: version, name: deviceName});
+        const payload = await this.cipher.seal({proof: version, name: deviceName, client});
         this.socket.send(join(jsonBytes({mode, id: credentials.id, nonce: b64(nonce)}), Uint8Array.of(10), payload));
         return;
       }
