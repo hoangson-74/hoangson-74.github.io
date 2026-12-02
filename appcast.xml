@@ -7,6 +7,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <description>Các phiên bản CREW đã phát hành.</description>
     <language>vi</language>
     <item>
+      <title>CREW 0.9.20</title>
+      <pubDate>Wed, 02 Dec 2026 06:02:22 GMT</pubDate>
+      <sparkle:version>0.9.20</sparkle:version>
+      <sparkle:shortVersionString>0.9.20</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/hoangson-74/crew/releases/download/v0.9.20/CREW-0.9.20.zip" length="359868902" type="application/octet-stream" sparkle:edSignature="lMexKiFINn0f3DKoxnSZ8KAd8eQr1pl24TM76dSqSL6jYBC+oZLXn9MZaGo9JDg/H8YmQ0Pmd+sw13UJq9nwDw=="></enclosure>
+    </item>
+    <item>
       <title>CREW 0.9.19</title>
       <pubDate>Wed, 02 Dec 2026 04:30:31 GMT</pubDate>
       <sparkle:version>0.9.19</sparkle:version>
@@ -64,6 +72,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: QDppqVXVDxIBdcDZlaRwV6DJp5LfhgAw/1tHh2jvq5t0+tOMOfHesLVTTQgpbN6VWPAgM9D2oiEugvDeUK4FBg==
-length: 4645
+edSignature: 4P1CcJNs+lS3UuyFvzu/9+JqDzIxEXLLEL2AkjFJqgFDhXOfM5yJ5AhgzBw51VNBdZt9uNc6VpaC2zCTJP2kBw==
+length: 5222
 -->
