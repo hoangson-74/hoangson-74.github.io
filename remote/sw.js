@@ -1,16 +1,16 @@
 'use strict';
 
-const version = '0.9.22-remote';
-const assetRevision = '0.9.22-remote.2';
+const version = '0.9.24-remote';
+const assetRevision = '0.9.24-remote.10';
 const assetCache = 'crew-remote-static-' + assetRevision;
 const root = new URL('./', self.registration.scope);
 const assets = {
-  'index.html': 'sha256-Pm/n+69Z/Uh45DUhOcQrwpNMtG7VsgI+zUN4G1vnTfg=',
+  'index.html': 'sha256-uBP+RT1wh/wKIT3OYPuBf8PlKWgnrIqKYZIXdFomlFs=',
   'remote.css': 'sha256-kFnrbCO2IyAR7c2usReafy7P0L+FrMmqWnGh7fH0lBY=',
   'wire.js': 'sha256-zoR4XPpJl5ao/3tgrOxhmQOHQgHhnnQvGAwjXHzV96Y=',
   'vendor/jsQR.js': 'sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk=',
   'vendor/jsQR-LICENSE.txt': 'sha256-xllut76FgcGL5zbIRvuRc7aezPbvlMUTWJPsVr2Sugg=',
-  'remote.js': 'sha256-KZjrScwldACHTzeXFKZWccT41+lk8qQ0z8tAbRKNCGI=',
+  'remote.js': 'sha256-MDBBxfwNc22dzV1ZD3U6jKHZRcti7y7+v46YrhrV6eQ=',
   'manifest.webmanifest': 'sha256-B9Y7vjAT6wSvazDq/20Ae3FwkeJZJTKNteJYxrcvyHI=',
   'icon-192.png': 'sha256-13DkjKMwZSyJtdZAM2DqBNpZfvS+TKnQz/zxTm+QTgA=',
   'icon-512.png': 'sha256-BsI3fjqYCgHEAcGpDx/2hRkDiHtx9bmBiGQG6lbLHt4='
@@ -82,7 +82,9 @@ self.addEventListener('push', event => {
     : id(data.session) ? {view: 'session', id: data.session, item: data.item} : {view: 'list'};
   target.kind = kind;
   if (id(data.id)) target.event = data.id;
-  event.waitUntil(self.registration.showNotification('CREW · ' + statuses[status], {
+  const quotaGroup = status === 'quota' && typeof data.modelGroup === 'string' && data.modelGroup.trim().slice(0, 100);
+  const title = quotaGroup ? quotaGroup + ' hết hạn mức' : statuses[status];
+  event.waitUntil(self.registration.showNotification('CREW · ' + title, {
     icon: new URL('icon-192.png', root).href, data: target, tag: target.event
   }));
 });

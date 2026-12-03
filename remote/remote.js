@@ -5,8 +5,11 @@
     document.body.replaceChildren();
     return;
   }
-  const version = '0.9.22-remote';
-  const assetRevision = '0.9.22-remote.2';
+  const version = '0.9.24-remote';
+  const previousProtocol = '0.9.22-remote';
+  const operationTTL = 30 * 60 * 1000;
+  const operationPrefix = 'crew-operation/';
+  const assetRevision = '0.9.24-remote.10';
   const serviceWorkers = navigator.serviceWorker;
   const pageVersion = document.querySelector?.('meta[name="crew-mobile-version"]')?.content;
   if (/^https?:/.test(location.protocol) && (pageVersion !== version || typeof CrewWire === 'undefined' ||
@@ -54,7 +57,13 @@
   let focusItem, quotaTarget, returnTo = 'list', detailTab = 'conversation', detailOffset = 0;
   let alertOffset = 0, relationOffset = 0, overviewKey = '', alertKey = '', quotaKey = '';
   let mobileData, showFocus = false, panelRevision = 0;
-  let macVersion, macCapabilities = [], workerVersion, workerTask, pendingClientReport = false;
+  let macVersion, macCapabilities = [], workerVersion, workerTask, workerProbe = 0, pendingClientReport = false;
+  const trackedOperations = new Map();
+  const verifiedWorkerKey = 'crew-push-worker/' + new URL('./', location.href).pathname;
+  try {
+    const saved = localStorage.getItem(verifiedWorkerKey);
+    if (saved === version || saved === previousProtocol) workerVersion = saved;
+  } catch { /* Storage may be unavailable. */ }
   const updateMac = 'Cập nhật CREW trên Mac để xem Thông báo và chi tiết hạn mức';
   const unavailableCardStatus = 'Mở CREW trên Mac để xem kết quả của thẻ này.';
   const searchCollapsed = new Set();
@@ -142,10 +151,11 @@
   function controls() {
     const active = online && !mutating;
     const running = chat?.running === true;
+    const handoffWaiting = chat && handoffPending(chat.id);
     const hasDraft = Boolean(ui.draft.value.trim());
     const canWrite = active && Boolean(chat) && !chat?.needsRecovery && hasDraft;
     $('new').disabled = !active || !list;
-    $('handoff').disabled = !active || !chat || running;
+    $('handoff').disabled = !active || !chat || running || handoffWaiting;
     // Nút tròn: Gửi khi rảnh; khi agent chạy, có chữ thì Chen ngang, ô trống thì Dừng. Xếp hàng và Dừng nằm trong menu +.
     $('send').hidden = running;
     $('send').disabled = !canWrite;
@@ -158,12 +168,28 @@
     $('quota').disabled = !list;
     ui.draft.placeholder = running ? 'Chen ngang, hoặc bấm + để xếp hàng' : 'Nhắn cho agent…';
     $('enqueue-note').textContent = hasDraft ? 'Gửi khi agent xong lượt này' : 'Gõ tin trước, rồi chọn Xếp hàng';
-    $('handoff-note').textContent = running ? 'Dừng agent trước khi bàn giao' : 'Chuyển phiên cho tài khoản khác';
+    $('handoff-note').textContent = handoffWaiting ? 'Đang chờ kết quả bàn giao trên Mac'
+      : running ? 'Dừng agent trước khi bàn giao' : 'Chuyển phiên cho tài khoản khác';
     $('undo').hidden = !chat?.staged;
     $('undo').disabled = !active;
     $('older').disabled = !active || loadingOlder;
     $('recovery').hidden = !chat?.needsRecovery;
-    $('resume').disabled = $('discard').disabled = !active;
+    const modelIssue = chat?.geminiModelIssue;
+    $('session-model-issue').hidden = !modelIssue;
+    $('session-model-issue').textContent = modelIssue
+      ? modelIssue.message + ' Trên Mac, mở phiên này và chọn Chỉnh model để gửi tiếp.'
+      : '';
+    $('resume').disabled = !active || modelIssue?.requiresChange === true;
+    $('discard').disabled = !active;
+    for (const node of document.querySelectorAll('#held-gemini button')) node.disabled = !active;
+    $('resume').textContent = chat?.replaceGeminiConfirmation ? 'Mở hội thoại Gemini mới'
+      : chat?.savedGeminiConfirmation ? 'Gửi tiếp từ bản chat trong CREW'
+      : chat?.resendMessage ? 'Gửi lại' : 'Tiếp tục tin chờ';
+    const quotaWarning = chat?.quotaWarning;
+    $('session-quota-warning').hidden = !quotaWarning;
+    $('session-quota-warning').textContent = quotaWarning
+      ? quotaWarning.modelGroup + ' hết hạn mức' + (quotaWarning.resetsAt ? ' · Làm mới lúc ' + resetTime(quotaWarning.resetsAt) : '')
+      : '';
     $('push').disabled = !active || pushBusy || pendingPushCheck;
     $('compose').hidden = detailTab !== 'conversation' || !online || !chat;
     for (const control of pushSwitches) control.disabled = !active;
@@ -264,7 +290,8 @@
     let pending;
     try {
       if (code.update) {
-        pending = new CrewWire.Connection(code.endpoint, 'resume', paired);
+        await workerTask;
+        pending = resumeConnection(code.endpoint);
         if ((await pending.ready).ok !== true) throw Error();
         const updated = {...paired, endpoint: code.endpoint};
         await CrewWire.credentials(updated);
@@ -406,7 +433,7 @@
     connection = null;
     online = false;
     clearViews();
-    ui.dialog.close();
+    if (!mutating || !trackedOperations.size) ui.dialog.close();
     controls();
     show('Mất kết nối với Mac · đang thử lại', true);
     schedule(Math.min(8000, 400 * 2 ** retry++));
@@ -419,15 +446,22 @@
     }, delay);
   }
 
+  function resumeConnection(endpoint) {
+    const client = clientCapabilities(previousProtocol);
+    if (workerVersion === version) client.pushWorkerProvisional = true;
+    return new CrewWire.Connection(endpoint, 'resume', paired, '', client);
+  }
+
   async function connect() {
     if (connecting || !paired || mode === 'pair') return;
     const attempt = ++taskVersion;
     connecting = true;
     let candidate;
     try {
-      if (workerTask) await workerTask;
+      // Worker detection is optional and bounded, even during a failed update.
+      await workerTask;
       if (attempt !== taskVersion) return;
-      candidate = new CrewWire.Connection(paired.endpoint, 'resume', paired, '', clientCapabilities());
+      candidate = resumeConnection(paired.endpoint);
       const reply = await candidate.ready;
       if (attempt !== taskVersion) { candidate.close(); return; }
       if (reply.ok !== true) throw Error();
@@ -439,12 +473,14 @@
       pushKinds = reply.pushKinds;
       macVersion = reply.mobileVersion;
       macCapabilities = reply.capabilities ?? [];
+      pendingClientReport = true;
       mobileData = undefined;
       renderPushKinds();
-      show('Đã kết nối với Mac');
+      showOperationStatus();
       showCompatibility();
       controls();
       updatePush(candidate);
+      void restoreOperations();
       schedule(0);
     } catch {
       candidate?.close();
@@ -459,11 +495,15 @@
   async function call(action, payload, onRejected) {
     const passive = ['list', 'chat', 'content', 'ping', 'details', 'notifications', 'clientCapabilities', 'cardStatus', 'pushStatus'].includes(action);
     if (!connection || !online || mutating || (passive && inFlight)) return null;
-    if (!passive) { mutating = true; controls(); }
+    const tracked = macCapabilities.includes('operationStatus') && ['handoff', 'resume', 'restoreHeldGemini'].includes(action);
+    const backgroundHandoff = tracked && action === 'handoff';
+    if (backgroundHandoff && handoffPending(payload.session)) return null;
+    const exclusive = !passive && !backgroundHandoff;
+    if (exclusive) { mutating = true; controls(); }
     const current = connection;
-    if (inFlight) await inFlight.catch(() => {});
+    if (!backgroundHandoff) while (inFlight) await inFlight.catch(() => {});
     if (connection !== current || !online) {
-      if (!passive) {
+      if (exclusive) {
         mutating = false;
         controls();
         const message = 'Mac đã mất kết nối trước khi nhận thao tác.';
@@ -473,11 +513,16 @@
     }
     let pending;
     try {
-      pending = inFlight = current.request(action, payload);
-      const response = await pending;
-      if (connection !== current || !online) return null;
+      let response;
+      if (tracked) {
+        response = await followOperation(current, action, payload);
+      } else {
+        pending = inFlight = current.request(action, payload);
+        response = await pending;
+        if (connection !== current || !online) return null;
+      }
       if (response.ok !== true) {
-        if (onRejected) onRejected(response.error); else if (!passive) toast(response.error || 'Chưa thực hiện được.');
+        if (onRejected) onRejected(response.error, response.errorCode, response); else if (!passive) toast(response.error || 'Chưa thực hiện được.');
         return null;
       }
       return response.value;
@@ -489,16 +534,151 @@
       return null;
     } finally {
       if (inFlight === pending) inFlight = null;
-      if (!passive) { mutating = false; schedule(60); }
+      if (exclusive) mutating = false;
+      if (!passive) schedule(60);
       controls();
     }
+  }
+
+  function handoffPending(target) {
+    return Boolean(target) && [...trackedOperations.values()].some(entry =>
+      entry.device === paired?.id && sameID(entry.handoffSession, target));
+  }
+
+  function showOperationStatus() {
+    if (online) show(trackedOperations.size ? 'Đang theo dõi thao tác trên Mac…' : 'Đã kết nối với Mac');
+  }
+
+  function operationKey(device, operation) {
+    return operationPrefix + device + '/' + operation;
+  }
+
+  function saveOperation(device, operation, expires, handoffSession) {
+    const value = handoffSession ? JSON.stringify({expires, handoffSession}) : String(expires);
+    try { localStorage.setItem(operationKey(device, operation), value); }
+    catch { /* The open page can still poll if persistence is unavailable. */ }
+  }
+
+  function forgetOperation(device, operation) {
+    try { localStorage.removeItem(operationKey(device, operation)); }
+    catch { /* No persistent result to remove. */ }
+  }
+
+  function savedOperations(device) {
+    const entries = [];
+    try {
+      for (let index = localStorage.length - 1; index >= 0; index--) {
+        const key = localStorage.key(index);
+        if (!key?.startsWith(operationPrefix)) continue;
+        const [, owner, operation] = key.split('/');
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem(key)); }
+        catch { localStorage.removeItem(key); continue; }
+        const expires = typeof saved === 'number' ? saved : saved?.expires;
+        if (!CrewWire.isID(owner) || !CrewWire.isID(operation) || !Number.isFinite(expires) ||
+            expires <= Date.now() || expires > Date.now() + operationTTL) localStorage.removeItem(key);
+        else if (owner === device && !trackedOperations.has(operation)) {
+          const handoffSession = CrewWire.isID(saved?.handoffSession) ? saved.handoffSession : undefined;
+          entries.push({operation, expires, handoffSession});
+        }
+      }
+    } catch { /* Storage can be disabled. */ }
+    return entries.sort((a, b) => a.expires - b.expires);
+  }
+
+  const unknownOperation = 'Chưa biết kết quả thao tác. Hãy xem lại trạng thái phiên trên Mac.';
+
+  function restoreOperations() {
+    const device = paired?.id;
+    const entries = savedOperations(device);
+    if (!entries.length) return;
+    if (!macCapabilities.includes('operationStatus')) {
+      for (const {operation} of entries) forgetOperation(device, operation);
+      toast(unknownOperation);
+      return;
+    }
+    for (const {operation, expires, handoffSession} of entries) {
+      void trackOperation(device, operation, handoffSession, async () => {
+        const result = await pollOperation(device, operation, expires);
+        if (paired?.id === device && mode !== 'pair') {
+          toast(result.ok === true ? 'Mac đã hoàn tất thao tác trước khi tải lại.' : result.error);
+        }
+      });
+    }
+  }
+
+  async function trackOperation(device, operation, handoffSession, work) {
+    trackedOperations.set(operation, {device, handoffSession});
+    showOperationStatus();
+    controls();
+    try { return await work(); }
+    finally {
+      trackedOperations.delete(operation);
+      showOperationStatus();
+      controls();
+      if (online) schedule(0);
+    }
+  }
+
+  async function operationRequest(candidate, name, values) {
+    // The encrypted connection accepts one request at a time. Only the
+    // individual exchange occupies it, never the wait for a receipt.
+    while (inFlight) await inFlight.catch(() => {});
+    if (connection !== candidate || !online) return;
+    const pending = inFlight = candidate.request(name, values);
+    try {
+      const reply = await pending;
+      if (connection === candidate && online) return reply;
+    } catch {
+      candidate.close();
+      lost(candidate);
+    } finally {
+      if (inFlight === pending) inFlight = null;
+    }
+  }
+
+  async function followOperation(initial, action, payload) {
+    const operation = crypto.randomUUID();
+    const device = paired.id;
+    const expires = Date.now() + operationTTL;
+    const handoffSession = action === 'handoff' ? payload.session?.toLowerCase() : undefined;
+    // Keep the receipt and the opaque ID needed to disable this handoff
+    // after reload. Never keep the request payload.
+    saveOperation(device, operation, expires, handoffSession);
+    return trackOperation(device, operation, handoffSession, async () => {
+      const response = await operationRequest(initial, action, {...payload, operation});
+      return pollOperation(device, operation, expires, response);
+    });
+  }
+
+  async function pollOperation(device, operation, expires, response) {
+    while (Date.now() < expires && paired?.id === device && mode !== 'pair') {
+      if (response && (response.ok !== true || response.value?.pending !== true)) {
+        forgetOperation(device, operation);
+        return response;
+      }
+      if (response && response.value.operation !== operation) {
+        forgetOperation(device, operation);
+        break;
+      }
+      if (online && !macCapabilities.includes('operationStatus')) {
+        forgetOperation(device, operation);
+        break;
+      }
+      await new Promise(resolve => setTimeout(resolve, 650));
+      if (online && connection && !inFlight && paired?.id === device && macCapabilities.includes('operationStatus')) {
+        response = await operationRequest(connection, 'operationStatus', {operation});
+      }
+    }
+    if (Date.now() >= expires) forgetOperation(device, operation);
+    return {ok: false, error: unknownOperation};
   }
 
   async function refresh() {
     if (!online || mode === 'pair') return;
     if (inFlight || mutating || loadingOlder) { schedule(160); return; }
     const viewVersion = panelRevision;
-    if (pendingClientReport && macCapabilities.includes('pushTargets')) {
+    if (pendingClientReport && workerVersion !== undefined && macCapabilities.includes('pushTargets')) {
       pendingClientReport = false;
       await call('clientCapabilities', {client: clientCapabilities()});
     }
@@ -683,13 +863,14 @@
     const rows = mobileData.items.map(item => {
       const dest = item.kind === 'quota' ? () => navigate('quota', item.account) : () => openSession(item.session, item.item);
       const row = button('', dest, 'notice');
-      const titles = {quota: item.title + ' hết hạn mức', needs: 'Cần duyệt', question: 'Cần trả lời',
+      const titles = {quota: (item.modelGroup || item.title) + ' hết hạn mức', needs: 'Cần duyệt', question: 'Cần trả lời',
         error: 'Phiên gặp lỗi', proposal: 'Cần xử lý trên Mac'};
       const reset = item.resetsAt ? 'Làm mới lúc ' + resetTime(item.resetsAt) : 'Xem hạn mức trên Mac';
       const dotClass = ['question', 'proposal'].includes(item.kind) ? 'needs' : item.kind;
       const title = text('strong', '', 'notice-title');
       title.append(text('span', '', 'status-dot ' + dotClass), document.createTextNode(titles[item.kind]));
-      row.append(title, text('span', time(item.at), 'notice-time'), text('span', item.kind === 'quota' ? reset : item.title, 'notice-detail'),
+      const detail = item.kind === 'quota' ? (item.modelGroup ? item.title + ' · ' : '') + reset : item.title;
+      row.append(title, text('span', time(item.at), 'notice-time'), text('span', detail, 'notice-detail'),
         text('span', '', 'chevron'));
       return row;
     });
@@ -708,6 +889,11 @@
     if (account.exhausted) {
       const warning = text('p', '', 'status-line');
       warning.append(text('span', '', 'status-dot quota'), document.createTextNode('Hết hạn mức'));
+      block.append(warning);
+    }
+    for (const group of account.exhaustedModelGroups ?? []) {
+      const warning = text('p', '', 'status-line');
+      warning.append(text('span', '', 'status-dot quota'), document.createTextNode(group + ' hết hạn mức'));
       block.append(warning);
     }
     if (!account.windows.length) block.append(text('p', 'Mac chưa có số liệu hạn mức.', 'account-line'));
@@ -1017,6 +1203,7 @@
     if (!older) {
       chat = data;
       updateChatHeader(data);
+      renderHeldGemini(data.heldGemini ?? []);
     }
     before = initial ? data.before : Math.min(before, data.before);
     data.items.forEach((row, index) => historyRows.set(row.id, {row, position: data.before + index}));
@@ -1351,14 +1538,86 @@
   $('steer').addEventListener('click', () => send('steer'));
   $('stop').addEventListener('click', () => call('stop', {session}));
   $('undo').addEventListener('click', () => call('undoSteer', {session, staged: chat?.staged}));
-  $('resume').addEventListener('click', () => call('resume', {session}));
-  $('discard').addEventListener('click', () => {
+  $('resume').addEventListener('click', () => {
     const target = session;
+    if (chat?.replaceGeminiConfirmation) return showGeminiReplacement(target, chat.replaceGeminiConfirmation);
+    if (chat?.savedGeminiConfirmation) return showSavedGeminiChat(target, chat.savedGeminiConfirmation);
+    if (chat?.resendMessage) return showGeminiResend(target, chat.resendMessage, chat.resendConfirmation);
+    return call('resume', {session: target}, (error, code, response) => {
+      if (code === 'geminiCurrentMissing') showGeminiReplacement(target, response.confirmation);
+      else if (code === 'geminiConfirmationChanged' && response.savedGeminiConfirmation) {
+        showSavedGeminiChat(target, response.savedGeminiConfirmation);
+      }
+      else toast(error);
+    });
+  });
+
+  function renderHeldGemini(offers) {
+    const panel = $('held-gemini'), target = session;
+    const key = JSON.stringify([target, offers]);
+    if (panel.dataset.offers === key) return;
+    panel.dataset.offers = key;
+    panel.hidden = offers.length === 0;
+    panel.replaceChildren(...offers.map(offer => {
+      const entry = text('div', '');
+      if (offer.excerpt) entry.append(text('p', offer.excerpt, 'feedback'));
+      entry.append(button('Đưa tin Gemini lại vào hàng chờ', () => {
+        dialog('Khôi phục tin Gemini chưa gửi?', 'Đưa lại vào hàng chờ');
+        $('options-fields').append(text('p', 'Tin và tệp đính kèm sẽ dùng đích Gemini hiện tại. CREW sẽ chờ bạn bấm Tiếp tục để gửi.'));
+        $('confirm-options').disabled = false;
+        dialogAction = () => call('restoreHeldGemini',
+          {session: target, message: offer.message, confirmation: offer.confirmation, confirmed: true}, dialogError);
+      }, 'secondary'));
+      return entry;
+    }));
+  }
+
+  function showGeminiResend(target, resendMessage, confirmation, notice) {
+    dialog('Gửi lại tin cho Gemini?', 'Gửi lại');
+    $('options-fields').append(text('p', 'CREW chưa xác định được kết quả. Nếu Gemini đã thực hiện thao tác, gửi lại có thể lặp thao tác đó.'));
+    $('confirm-options').disabled = false;
+    if (notice) dialogError(notice);
+    dialogAction = () => call('resume', {session: target, resendMessage, confirmation}, (error, code, response) => {
+      if (code === 'geminiConfirmationChanged' && response.resendConfirmation) {
+        showGeminiResend(target, response.resendMessage, response.resendConfirmation, error);
+      } else dialogError(error);
+    });
+  }
+
+  function showGeminiReplacement(target, confirmation) {
+    dialog('Mở hội thoại Gemini mới', 'Xác nhận mở hội thoại mới');
+    $('options-fields').append(text('p', 'CREW giữ bản chat và các tin đang chờ. Tin Gemini chưa rõ kết quả sẽ được giữ riêng.'));
+    $('confirm-options').disabled = false;
+    dialogAction = () => call('resume', {session: target, replaceGemini: true, confirmation}, (error, code, response) => {
+      if (code === 'geminiCurrentMissing') showGeminiReplacement(target, response.confirmation);
+      dialogError(error);
+    });
+  }
+
+  function showSavedGeminiChat(target, confirmation, notice) {
+    dialog('Gửi tiếp từ bản chat trong CREW', 'Xác nhận gửi tiếp');
+    $('options-fields').append(text('p', 'CREW không đối chiếu được phần lịch sử cũ trong Gemini. Tin chờ sẽ được gửi vào cùng hội thoại Gemini. CREW sẽ dùng lịch sử Gemini hiện tại làm mốc kiểm tra cho các lượt sau.'));
+    $('confirm-options').disabled = false;
+    if (notice) dialogError(notice);
+    dialogAction = () => call('resume', {session: target, useSavedGeminiChat: true, confirmation}, (error, code, response) => {
+      if (code === 'geminiConfirmationChanged' && response.savedGeminiConfirmation) {
+        showSavedGeminiChat(target, response.savedGeminiConfirmation, error);
+      } else dialogError(error);
+    });
+  }
+
+  $('discard').addEventListener('click', () => showDiscard(session, chat?.discardConfirmation));
+  function showDiscard(target, confirmation, notice) {
     dialog('Bỏ qua tin dở?', 'Bỏ qua');
     $('options-fields').append(text('p', 'Tin dở sẽ được bỏ qua. Tin khác đang chờ có thể tiếp tục chạy.'));
     $('confirm-options').disabled = false;
-    dialogAction = () => call('discard', {session: target, confirmed: true}, dialogError);
-  });
+    if (notice) dialogError(notice);
+    dialogAction = () => call('discard', {session: target, confirmed: true, confirmation}, (error, code, response) => {
+      if (code === 'geminiConfirmationChanged' && response.discardConfirmation) {
+        showDiscard(target, response.discardConfirmation, error);
+      } else dialogError(error);
+    });
+  }
 
   function selectField(title, options) {
     const label = text('label', title);
@@ -1383,12 +1642,12 @@
     closeMenus();
     $('options-fields').replaceChildren();
     $('options-error').textContent = '';
-    ui.dialog.showModal();
+    if (!ui.dialog.open) ui.dialog.showModal();
   }
 
-  function chooseAccount(excluded) {
-    return selectField('Tài khoản', (list?.accounts ?? []).filter(a => a.id !== excluded && (excluded == null || a.ready !== false)).map(account => {
-      const remaining = account.windows.map(w => w.remaining);
+  function chooseAccount(excluded, accounts = list?.accounts ?? []) {
+    return selectField('Tài khoản', accounts.filter(a => a.id !== excluded && (excluded == null || a.ready !== false)).map(account => {
+      const remaining = account.windows.filter(w => !w.modelGroup).map(w => w.remaining);
       return [account.id, account.name + (remaining.length ? ' · Còn ' + Math.min(...remaining) + '%' : '')];
     }));
   }
@@ -1399,16 +1658,64 @@
     $('confirm-options').disabled = !folder.options.length || !account.options.length;
     dialogAction = () => call('new', {folder: folder.value, account: account.value}, dialogError);
   });
-  $('handoff').addEventListener('click', () => {
-    const current = chat;
+  $('handoff').addEventListener('click', () => showHandoff(chat));
+  function showHandoff(current, accounts) {
+    if (handoffPending(current.id)) return;
     dialog('Bàn giao', 'Làm tiếp');
-    const account = chooseAccount(current.account);
+    const account = chooseAccount(current.account, accounts);
     $('confirm-options').disabled = !account.options.length;
     if (current.confirmLinked) {
       $('options-fields').append(text('p', 'Mỗi tài khoản giữ lịch sử riêng. Tài khoản nhận được bản tóm tắt.'));
     }
-    dialogAction = () => call('handoff', {session: current.id, account: account.value, confirmLinked: current.confirmLinked === true}, dialogError);
-  });
+    dialogAction = () => requestHandoff({session: current.id, account: account.value,
+      confirmLinked: current.confirmLinked === true, handoffState: current.handoffState});
+  }
+
+  function requestHandoff(payload) {
+    const accounts = list?.accounts;
+    const background = macCapabilities.includes('operationStatus');
+    const view = panelRevision;
+    const device = paired?.id;
+    if (background) ui.dialog.close();
+    const completion = call('handoff', payload, (error, code, response) => {
+      if (background && paired?.id !== device) return;
+      if (background && (panelRevision !== view || ui.dialog.open)) {
+        toast(error);
+        return;
+      }
+      if ((code === 'geminiSourceMissing' || code === 'geminiDestinationMissing') && response.confirmation) {
+        const useSavedGeminiSource = response.useSavedGeminiSource === true;
+        const startNewGemini = response.startNewGemini === true;
+        dialog(useSavedGeminiSource ? 'Bàn giao từ bản chat trong CREW' : 'Mở hội thoại Gemini mới',
+          useSavedGeminiSource ? 'Xác nhận bàn giao' : 'Xác nhận mở hội thoại mới');
+        const descriptions = [];
+        if (useSavedGeminiSource) descriptions.push('CREW chưa xác minh được hội thoại nguồn Gemini. Tin Gemini chưa rõ kết quả sẽ được giữ riêng.');
+        if (startNewGemini) descriptions.push('CREW sẽ mở hội thoại Gemini mới.');
+        descriptions.push('Tài khoản nhận sẽ dùng bản chat đã lưu. Các tin đang chờ vẫn được giữ.');
+        $('options-fields').append(text('p', descriptions.join(' ')));
+        if (payload.confirmation && payload.confirmation !== response.confirmation) {
+          dialogError('Phiên đã thay đổi. Hãy xem lại và xác nhận.');
+        }
+        dialogAction = () => requestHandoff({...payload, useSavedGeminiSource, startNewGemini, confirmation: response.confirmation});
+      } else if (code === 'geminiConfirmationChanged') {
+        if (response.handoffState) showHandoff({...chat, ...response, id: payload.session}, accounts);
+        else {
+          ui.dialog.close();
+          toast(error);
+          return;
+        }
+        dialogError(error);
+      } else if (background) {
+        toast(error);
+      } else {
+        dialogError(error);
+      }
+    });
+    if (!background) return completion;
+    void completion.then(result => {
+      if (result && paired?.id === device) toast('Mac đã hoàn tất bàn giao.');
+    });
+  }
   $('quota').addEventListener('click', () => navigate('quota', chat?.account));
   $('menu-stop').addEventListener('click', () => call('stop', {session}));
 
@@ -1535,10 +1842,14 @@
     if (online) schedule(0);
     else connect();
   }
-  function clientCapabilities() {
+  function clientCapabilities(protocol = macVersion === version ? version : previousProtocol) {
     const capabilities = ['approvalDetails'];
-    if (workerVersion === version) capabilities.push('pushTargets');
-    return {version, workerVersion, capabilities};
+    const targeted = workerVersion === version || workerVersion === previousProtocol;
+    if (targeted) capabilities.push('pushTargets');
+    // Both workers open the same targeted push payloads. Advertise that
+    // common protocol to 0.9.23, independent of the installed asset revision.
+    const compatibleWorker = targeted && protocol === previousProtocol ? previousProtocol : workerVersion;
+    return {version: protocol, workerVersion: compatibleWorker, capabilities};
   }
 
   function showCompatibility() {
@@ -1548,32 +1859,54 @@
     if (legacyNotice && mode === 'list') messages.push('Thông báo này chưa có đích mở. Hãy cập nhật CREW trên Mac.');
     else if (online && !macCapabilities.includes('notifications')) messages.push(updateMac + '.');
     else if (online && !macCapabilities.includes('pushTargets') && macVersion !== version) messages.push('Hãy cập nhật CREW trên Mac và điện thoại để dùng cùng phiên bản.');
-    if (workerVersion && workerVersion !== version) messages.push('CREW trên điện thoại đang cập nhật. Hãy tải lại trang.');
+    if (workerVersion && workerVersion !== version && workerVersion !== previousProtocol) messages.push('CREW trên điện thoại đang cập nhật. Hãy tải lại trang.');
     banner.textContent = messages.join(' ');
     banner.hidden = !messages.length;
   }
 
-  async function identifyWorker() {
-    const controller = serviceWorkers?.controller;
-    workerVersion = undefined;
-    pendingClientReport = true;
-    if (online) schedule(0);
-    if (!controller) { showCompatibility(); return; }
-    const channel = new MessageChannel();
-    const identified = await new Promise(resolve => {
-      const timer = setTimeout(() => resolve('legacy'), 500);
-      channel.port1.onmessage = ({data}) => {
-        clearTimeout(timer);
-        resolve(data?.capabilities?.includes('pushTargets') ? data.version : 'legacy');
-      };
-      controller.postMessage({type: 'crew-worker-version'}, [channel.port2]);
-    }).catch(() => 'legacy');
-    channel.port1.close();
-    if (controller !== serviceWorkers.controller) return;
+  function rememberWorker(identified) {
     workerVersion = identified;
+    try {
+      if (identified === version || identified === previousProtocol) localStorage.setItem(verifiedWorkerKey, identified);
+      else localStorage.removeItem(verifiedWorkerKey);
+    } catch { /* Keep the verified version in this page. */ }
     showCompatibility();
     pendingClientReport = true;
     if (online) schedule(0);
+    else if (!connecting) void connect();
+  }
+
+  async function identifyWorker() {
+    if (!serviceWorkers) return;
+    const probe = ++workerProbe;
+    const controller = serviceWorkers.controller;
+    let channel;
+    let deadline;
+    try {
+      const identified = await Promise.race([
+        new Promise(resolve => { deadline = setTimeout(resolve, 500); }),
+        (async () => {
+          const worker = controller ?? (await serviceWorkers.getRegistration())?.active;
+          return new Promise(resolve => {
+            // A registration still installing may claim the tab before the deadline.
+            if (!worker || probe !== workerProbe || controller !== serviceWorkers.controller) return;
+            channel = new MessageChannel();
+            channel.port1.onmessage = ({data}) => {
+              resolve(data?.capabilities?.includes('pushTargets') && typeof data.version === 'string' ? data.version : 'legacy');
+            };
+            worker.postMessage({type: 'crew-worker-version'}, [channel.port2]);
+          });
+        })()
+      ]).catch(() => undefined);
+      if (identified !== undefined && probe === workerProbe && controller === serviceWorkers.controller) {
+        rememberWorker(identified);
+      }
+    } finally {
+      clearTimeout(deadline);
+      channel?.port1.close();
+      // Registration lookup can complete even after the probe has timed out.
+      if (probe === workerProbe) ++workerProbe;
+    }
   }
 
   window.addEventListener('online', wake);
@@ -1629,7 +1962,7 @@
     }
     $('install-tip').hidden = !showInstallGuide;
     if (serviceWorkers) {
-      serviceWorkers.register('./sw.js', {updateViaCache: 'none'}).catch(() => {});
+      void Promise.resolve().then(() => serviceWorkers.register('./sw.js', {updateViaCache: 'none'})).catch(() => {});
       workerTask = identifyWorker();
     }
     try { paired = await CrewWire.credentials(); }

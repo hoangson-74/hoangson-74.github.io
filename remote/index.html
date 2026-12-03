@@ -9,16 +9,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="referrer" content="no-referrer">
-  <meta name="crew-mobile-version" content="0.9.22-remote">
+  <meta name="crew-mobile-version" content="0.9.24-remote">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.trycloudflare.com ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Điều khiển từ xa · CREW</title>
-  <link rel="stylesheet" href="./remote.css?v=0.9.22-remote.2" integrity="sha256-kFnrbCO2IyAR7c2usReafy7P0L+FrMmqWnGh7fH0lBY=">
+  <link rel="stylesheet" href="./remote.css?v=0.9.24-remote.10" integrity="sha256-kFnrbCO2IyAR7c2usReafy7P0L+FrMmqWnGh7fH0lBY=">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" href="./icon-192.png">
-  <script src="./wire.js?v=0.9.22-remote.2" integrity="sha256-zoR4XPpJl5ao/3tgrOxhmQOHQgHhnnQvGAwjXHzV96Y=" defer></script>
-  <script src="./vendor/jsQR.js?v=0.9.22-remote.2" integrity="sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk=" defer></script>
-  <script src="./remote.js?v=0.9.22-remote.2" integrity="sha256-KZjrScwldACHTzeXFKZWccT41+lk8qQ0z8tAbRKNCGI=" defer></script>
+  <script src="./wire.js?v=0.9.24-remote.10" integrity="sha256-zoR4XPpJl5ao/3tgrOxhmQOHQgHhnnQvGAwjXHzV96Y=" defer></script>
+  <script src="./vendor/jsQR.js?v=0.9.24-remote.10" integrity="sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk=" defer></script>
+  <script src="./remote.js?v=0.9.24-remote.10" integrity="sha256-MDBBxfwNc22dzV1ZD3U6jKHZRcti7y7+v46YrhrV6eQ=" defer></script>
 </head>
 <body>
   <header class="top">
@@ -121,6 +121,9 @@
         <button id="resume" class="secondary" type="button">Tiếp tục tin chờ</button>
         <button id="discard" class="secondary" type="button">Bỏ qua tin dở</button>
       </div>
+      <div id="held-gemini" class="choices" hidden></div>
+      <p id="session-model-issue" class="feedback" role="status" hidden></p>
+      <p id="session-quota-warning" class="feedback" role="status" hidden></p>
       <div id="compose-status" class="feedback" role="status"></div>
       <button id="undo" class="secondary undo" type="button" hidden>Thu hồi tin chen ngang</button>
       <div class="compose-box">
