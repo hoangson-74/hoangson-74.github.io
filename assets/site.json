@@ -1,10 +1,10 @@
 {
-  "version": "0.9.34",
+  "version": "0.9.35",
   "size": "346 MB",
   "minMacOS": "14",
-  "downloadURL": "https://github.com/hoangson-74/crew/releases/download/v0.9.34/CREW-0.9.34.zip",
-  "sha256": "20c856dded340071418de71150411e472dedebfa3ac66efabae48096955f95cb",
-  "released": "06-12-2026",
+  "downloadURL": "https://github.com/hoangson-74/crew/releases/download/v0.9.35/CREW-0.9.35.zip",
+  "sha256": "dae90a658e30e6a26b2e22045b4709c276a9bcfb0de8a9dae695d254fa917ae3",
+  "released": "08-12-2026",
   "notarized": true,
   "organizationDownload": false
 }
